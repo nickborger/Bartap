@@ -24,11 +24,11 @@ const CITY_DISTRICTS_DATA: Record<string, {
       'Tap In to a neighborhood below to filter the live video streams to the venues there.',
     districts: [
       {
-        name: 'East / North Tally',
-        vibe: 'Beer Garden, Live Music & Farm Taproom',
+        name: 'CollegeTown',
+        vibe: 'Game Days, Sports Bars & Patios',
         description:
-          'Out on Miccosukee Road, The Hub at Feather Oaks turned a historic farm\u2019s one-time horse barn into an indoor-outdoor taproom with a beer garden, food and live music.',
-        bestFor: 'Craft beer, wine and frozen drinks, live music, family- and dog-friendly afternoons',
+          'On Woodward Avenue, CollegeTown is home to Bowden\u2019s, a sports-themed restaurant with sports bar fare, cocktails and a big patio, named for FSU coaching legend Bobby Bowden.',
+        bestFor: 'Watching the game, cocktails, patio hangs, groups before and after home games',
       },
     ],
   },
