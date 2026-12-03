@@ -10,10 +10,17 @@
  */
 
 /** The email people use for privacy questions, account deletion and reports. */
-export const CONTACT_EMAIL = '';
+export const CONTACT_EMAIL = 'BarTapTallahassee@gmail.com';
 
 /** Who runs Bar Tap. Change it if you form a business (for example 'Bar Tap LLC'). */
 export const OPERATOR_NAME = 'Bar Tap';
+
+/** The people who founded Bar Tap, in the order they are shown. */
+export const FOUNDERS = ['Nicholas Borger', 'Emery Smith'];
+
+/** The founders as one line of text, for example "Nicholas Borger and Emery Smith". */
+export const FOUNDERS_TEXT =
+  FOUNDERS.length > 1 ? `${FOUNDERS.slice(0, -1).join(', ')} and ${FOUNDERS[FOUNDERS.length - 1]}` : FOUNDERS.join('');
 
 /** Where Bar Tap is run from. Also decides the governing law in the Terms. */
 export const OPERATOR_LOCATION = 'Tallahassee, Florida';
@@ -22,7 +29,7 @@ export const OPERATOR_LOCATION = 'Tallahassee, Florida';
 export const SITE_URL = 'https://bartap.duckdns.org';
 
 /** The date these versions take effect. Change it whenever you change either page. */
-export const LEGAL_EFFECTIVE_DATE = 'November 24, 2026';
+export const LEGAL_EFFECTIVE_DATE = 'November 27, 2026';
 
 /** Minimum age to use Bar Tap (the legal drinking age in Florida and across the U.S.). */
 export const MINIMUM_AGE = 21;

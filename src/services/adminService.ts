@@ -17,6 +17,7 @@ import { getDownloadURL, ref as storageRef, uploadBytes } from 'firebase/storage
 import { db, storage } from '../firebase.ts';
 import { BarSocialLinks, CameraAngle, DrinkSpecial } from '../types.ts';
 import { BarOverride, StoredBar, builtInBars } from './barDataService.ts';
+import { cleanDemoVideoUrl } from '../utils/demoFeed.ts';
 
 /**
  * Admin-only operations. Every write here is also enforced by firestore.rules
@@ -32,6 +33,8 @@ export interface CameraViewInput {
   name: string;
   locationLabel: string;
   viewType: CameraAngle['viewType'];
+  /** Demo listings only: a looping sample video instead of a real camera. Empty = real camera. */
+  demoVideoUrl?: string;
 }
 
 /** The fields an admin edits on the Add / Edit bar form. */
@@ -119,6 +122,8 @@ function buildCameras(barId: string, views: CameraViewInput[], existing: CameraA
         name: v.name.trim(),
         locationLabel: v.locationLabel.trim() || v.name.trim(),
         viewType: v.viewType,
+        // Empty = a real camera (undefined is dropped before saving).
+        demoVideoUrl: cleanDemoVideoUrl(v.demoVideoUrl) || undefined,
       };
     });
 }

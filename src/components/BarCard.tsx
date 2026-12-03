@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { BarLocation } from '../types.ts';
 import { TapInButton } from './TapInButton.tsx';
+import { isDemoBar } from '../utils/demoFeed.ts';
 
 interface BarCardProps {
   bar: BarLocation;
@@ -73,10 +74,16 @@ export const BarCard: React.FC<BarCardProps> = ({
 
         {/* Live Cam or Still Photo Indicator */}
         <div className="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-          <span className="flex items-center gap-1.5 px-2.5 py-1 bg-red-600/90 text-white rounded-md text-[11px] font-bold tracking-wider uppercase backdrop-blur-sm shadow-sm animate-pulse">
-            <Radio className="w-3 h-3" />
-            LIVE FEED
-          </span>
+          {isDemoBar(bar) ? (
+            <span className="flex items-center gap-1.5 px-2.5 py-1 bg-amber-300 text-ink rounded-md text-[11px] font-bold tracking-wider uppercase shadow-sm" data-testid="demo-listing-badge">
+              DEMO · SAMPLE VIDEO
+            </span>
+          ) : (
+            <span className="flex items-center gap-1.5 px-2.5 py-1 bg-red-600/90 text-white rounded-md text-[11px] font-bold tracking-wider uppercase backdrop-blur-sm shadow-sm animate-pulse">
+              <Radio className="w-3 h-3" />
+              LIVE FEED
+            </span>
+          )}
 
           <span className="px-2 py-0.5 bg-black/70 text-neutral-200 rounded text-[11px] font-mono backdrop-blur-sm border border-white/10">
             {bar.cameras.length} Cam{bar.cameras.length > 1 ? 's' : ''}

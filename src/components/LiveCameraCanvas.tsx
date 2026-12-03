@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Eye, Maximize2, Minimize2, Radio, Server, VideoOff, VolumeX } from 'lucide-react';
 import { CameraAngle } from '../types.ts';
 import { relayPath, useRelayStatus } from '../services/relayService.ts';
 import { RelayVideo, RelayVideoState } from './RelayVideo.tsx';
+import { cleanDemoVideoUrl } from '../utils/demoFeed.ts';
 import { PUBLIC_VIEWER_THRESHOLD, useAnalyticsAccess, useLiveViewerCount, useWatchPresence, viewerCountLabel } from '../services/analyticsService.ts';
 
 interface LiveCameraCanvasProps {
@@ -35,12 +36,15 @@ export const LiveCameraCanvas: React.FC<LiveCameraCanvasProps> = ({
   onOpenRelayModal,
   countAsViewer = false,
 }) => {
-  const status = useRelayStatus(barId);
+  const turnedOff = camera?.status === 'STANDBY';
+  // Demo listing: a looping sample video instead of a real camera (see utils/demoFeed.ts).
+  const demoUrl = camera && !turnedOff ? cleanDemoVideoUrl(camera.demoVideoUrl) : '';
+  const isDemo = !!demoUrl;
+  const status = useRelayStatus(isDemo ? undefined : barId);
   const [videoState, setVideoState] = useState<RelayVideoState>('connecting');
 
-  const turnedOff = camera?.status === 'STANDBY';
-  const relayLive = !!camera && !turnedOff && !!status.cameras[camera.id]?.live;
-  const showVideo = relayLive && videoState !== 'failed';
+  const relayLive = !isDemo && !!camera && !turnedOff && !!status.cameras[camera.id]?.live;
+  const showVideo = isDemo ? videoState !== 'failed' : relayLive && videoState !== 'failed';
   // Real people watching this bar right now (Realtime Database presence). Nothing is shown while
   // the feed is offline. The public sees the number only from PUBLIC_VIEWER_THRESHOLD up;
   // the bar's owner and the admin always see the exact number.
@@ -57,6 +61,9 @@ export const LiveCameraCanvas: React.FC<LiveCameraCanvasProps> = ({
   } else if (turnedOff) {
     offlineTitle = 'Camera turned off';
     offlineText = `${barName} has this camera turned off right now.`;
+  } else if (isDemo) {
+    offlineTitle = 'Can’t load the sample video';
+    offlineText = 'This demo listing plays a sample video, and it couldn’t load on this network.';
   } else if (!status.loaded) {
     offlineTitle = 'Checking camera…';
     offlineText = '';
@@ -75,6 +82,10 @@ export const LiveCameraCanvas: React.FC<LiveCameraCanvasProps> = ({
       data-testid="live-camera"
       data-live={showVideo ? 'yes' : 'no'}
     >
+      {isDemo && (
+        <DemoVideo key={`${barId}/${camera.id}/${demoUrl}`} src={demoUrl} onState={setVideoState} />
+      )}
+
       {relayLive && (
         <RelayVideo
           key={`${barId}/${camera.id}`}
@@ -104,7 +115,14 @@ export const LiveCameraCanvas: React.FC<LiveCameraCanvasProps> = ({
       {/* Top overlay: live badge + camera name */}
       <div className="absolute top-0 inset-x-0 p-3 flex items-start justify-between gap-2 bg-gradient-to-b from-black/70 to-transparent pointer-events-none">
         <div className="flex items-center gap-2 min-w-0">
-          {showVideo && videoState === 'playing' ? (
+          {isDemo ? (
+            <span
+              className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-300 text-ink text-[10px] font-black uppercase tracking-wider"
+              data-testid="demo-badge"
+            >
+              Demo feed – sample video
+            </span>
+          ) : showVideo && videoState === 'playing' ? (
             <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-copper text-ink text-[10px] font-black uppercase tracking-wider">
               <Radio className="w-3 h-3 animate-pulse" /> Live
             </span>
@@ -133,10 +151,12 @@ export const LiveCameraCanvas: React.FC<LiveCameraCanvasProps> = ({
 
       {/* Bottom controls */}
       <div className="absolute bottom-0 inset-x-0 p-3 flex items-center justify-between gap-2 bg-gradient-to-t from-black/70 to-transparent">
-        <div className="text-[10px] text-neutral-400 truncate">{barName}</div>
+        <div className="text-[10px] text-neutral-400 truncate">
+          {isDemo ? `${barName} · Sample video, not a real venue or a live camera` : barName}
+        </div>
         <div className="flex items-center gap-1.5">
           {showVideo && (
-            <span className="p-1.5 rounded-lg bg-black/60 border border-neutral-800 text-neutral-500" title="Video only. Bar Tap cameras never carry sound.">
+            <span className="p-1.5 rounded-lg bg-black/60 border border-neutral-800 text-neutral-500" title={isDemo ? 'Sample video with no sound.' : 'Video only. Bar Tap cameras never carry sound.'}>
               <VolumeX className="w-4 h-4" />
             </span>
           )}
@@ -160,6 +180,43 @@ export const LiveCameraCanvas: React.FC<LiveCameraCanvasProps> = ({
           )}
         </div>
       </div>
+    </div>
+  );
+};
+
+/**
+ * Demo listings only: plays the sample clip on a loop, muted, inline (so iPhones
+ * autoplay it). It never claims to be live; the badge above says it is a sample.
+ */
+const DemoVideo: React.FC<{ src: string; onState: (s: RelayVideoState) => void }> = ({ src, onState }) => {
+  const ref = useRef<HTMLVideoElement | null>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    onState('connecting');
+    // iPhone Safari autoplays only muted, inline video; set it on the element itself too.
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+    v.play().catch(() => undefined);
+  }, [src, onState]);
+  return (
+    <div className="relative w-full h-full bg-black">
+      <video
+        ref={ref}
+        src={src}
+        className="w-full h-full object-cover bg-black"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        disablePictureInPicture
+        onPlaying={() => onState('playing')}
+        onError={() => onState('failed')}
+        data-testid="demo-video"
+      />
     </div>
   );
 };

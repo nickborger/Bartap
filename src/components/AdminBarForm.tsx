@@ -11,6 +11,7 @@ import {
   uploadBarPhoto,
 } from '../services/adminService.ts';
 import { SUPPORTED_CITIES } from '../utils/geolocation.ts';
+import { DEFAULT_DEMO_VIDEO_URL, cleanDemoVideoUrl } from '../utils/demoFeed.ts';
 import { isBundledImage, resolveBarImage } from '../data/bundledImages.ts';
 import { Field, Section, dangerBtn, errorMessage, inputCls, labelCls, primaryBtn, secondaryBtn } from './AdminUi.tsx';
 import { SocialLinksEditor } from './SocialLinks.tsx';
@@ -165,7 +166,13 @@ export const AdminBarForm: React.FC<AdminBarFormProps> = ({
   const [photoBusy, setPhotoBusy] = useState(false);
   const [cameras, setCameras] = useState<CameraViewInput[]>(() =>
     existing
-      ? existing.cameras.map((c) => ({ id: c.id, name: c.name, locationLabel: c.locationLabel, viewType: c.viewType }))
+      ? existing.cameras.map((c) => ({
+          id: c.id,
+          name: c.name,
+          locationLabel: c.locationLabel,
+          viewType: c.viewType,
+          demoVideoUrl: c.demoVideoUrl || '',
+        }))
       : [{ name: 'Main Bar', locationLabel: 'Main Bar', viewType: 'main_bar' }]
   );
   const [saving, setSaving] = useState(false);
@@ -565,6 +572,31 @@ export const AdminBarForm: React.FC<AdminBarFormProps> = ({
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
+              <Field label="Demo video link (demo listings only)" className="sm:col-span-12">
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    className={inputCls}
+                    value={c.demoVideoUrl || ''}
+                    onChange={(e) => updateCamera(i, { demoVideoUrl: e.target.value })}
+                    placeholder="Leave empty for a real camera"
+                    data-testid="demo-video-url"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => updateCamera(i, { demoVideoUrl: DEFAULT_DEMO_VIDEO_URL })}
+                    className={`${secondaryBtn} shrink-0`}
+                  >
+                    Use sample video
+                  </button>
+                </div>
+                {c.demoVideoUrl?.trim() && !cleanDemoVideoUrl(c.demoVideoUrl) && (
+                  <span className="block mt-1 text-[11px] text-red-300">Use a link that starts with https:// or /demo/. This one won’t be saved.</span>
+                )}
+                <span className="block mt-1 text-[11px] text-neutral-500">
+                  Plays a looping sample video with a “Demo feed – sample video” label instead of a real camera. Only for a listing
+                  named as a demo, never for a real bar.
+                </span>
+              </Field>
             </div>
           ))}
           <button

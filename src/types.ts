@@ -28,6 +28,11 @@ export interface CameraAngle {
   keyVersion?: number;
   /** Camera relay: how this camera was last set up (just a hint for the setup screen). */
   connectMethod?: 'kit' | 'phone' | 'app';
+  /**
+   * Demo listings only: a looping sample video (MP4) played instead of a real camera,
+   * always labeled "Demo feed – sample video". Empty or missing = a real camera.
+   */
+  demoVideoUrl?: string;
 }
 
 /** Patron privacy for the camera relay. Cameras can't go live until signage is confirmed. */
