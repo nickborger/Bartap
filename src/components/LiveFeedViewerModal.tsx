@@ -194,13 +194,18 @@ export const LiveFeedViewerModal: React.FC<LiveFeedViewerModalProps> = ({
               <div className="flex items-center gap-3 flex-wrap">
                 {/* Social links: small and last, below the video, cameras and chat box */}
                 <SocialLinksRow barId={bar.id} barName={bar.name} socialLinks={bar.socialLinks} compact />
-                <button
-                  onClick={onOpenProfile}
-                  className="text-neutral-200 hover:text-white hover:underline font-semibold cursor-pointer"
-                >
-                  View Full Profile & Drink Specials →
-                </button>
               </div>
+
+              {/* Main call to action: open the full venue page */}
+              <button
+                type="button"
+                onClick={onOpenProfile}
+                className="w-full inline-flex items-center justify-center gap-2 min-h-[52px] px-5 py-3 rounded-xl bg-copper hover:bg-tan text-ink text-sm sm:text-base font-extrabold tracking-wide uppercase shadow-lg shadow-copper/30 ring-2 ring-tan/40 hover:ring-tan transition-all duration-150 active:scale-[0.98] cursor-pointer"
+                aria-label={`View full profile and drink specials for ${bar.name}`}
+              >
+                View Full Profile &amp; Drink Specials
+                <span aria-hidden="true" className="text-lg leading-none">→</span>
+              </button>
             </div>
           </div>
 
