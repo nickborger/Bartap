@@ -11,7 +11,7 @@ import {
   uploadBarPhoto,
 } from '../services/adminService.ts';
 import { SUPPORTED_CITIES } from '../utils/geolocation.ts';
-import { DEFAULT_DEMO_VIDEO_URL, cleanDemoVideoUrl } from '../utils/demoFeed.ts';
+import { DEMO_SAMPLE_VIDEOS, cleanDemoVideoUrl } from '../utils/demoFeed.ts';
 import { isBundledImage, resolveBarImage } from '../data/bundledImages.ts';
 import { Field, Section, dangerBtn, errorMessage, inputCls, labelCls, primaryBtn, secondaryBtn } from './AdminUi.tsx';
 import { SocialLinksEditor } from './SocialLinks.tsx';
@@ -581,13 +581,23 @@ export const AdminBarForm: React.FC<AdminBarFormProps> = ({
                     placeholder="Leave empty for a real camera"
                     data-testid="demo-video-url"
                   />
-                  <button
-                    type="button"
-                    onClick={() => updateCamera(i, { demoVideoUrl: DEFAULT_DEMO_VIDEO_URL })}
-                    className={`${secondaryBtn} shrink-0`}
+                  <select
+                    className={`${inputCls} sm:w-64 shrink-0`}
+                    value=""
+                    onChange={(e) => {
+                      const v = DEMO_SAMPLE_VIDEOS.find((d) => d.key === e.target.value);
+                      if (v) updateCamera(i, { demoVideoUrl: v.url });
+                    }}
+                    aria-label="Use sample video"
+                    data-testid="demo-video-pick"
                   >
-                    Use sample video
-                  </button>
+                    <option value="">Use sample video…</option>
+                    {DEMO_SAMPLE_VIDEOS.map((v) => (
+                      <option key={v.key} value={v.key}>
+                        {v.label}
+                      </option>
+                    ))}
+                  </select>
                 </div>
                 {c.demoVideoUrl?.trim() && !cleanDemoVideoUrl(c.demoVideoUrl) && (
                   <span className="block mt-1 text-[11px] text-red-300">Use a link that starts with https:// or /demo/. This one won’t be saved.</span>
@@ -606,6 +616,27 @@ export const AdminBarForm: React.FC<AdminBarFormProps> = ({
           >
             <Camera className="w-4 h-4 text-tan" /> Add a view
           </button>
+          <button
+            type="button"
+            onClick={() =>
+              setCameras((prev) =>
+                DEMO_SAMPLE_VIDEOS.map((v, idx) => ({
+                  id: prev[idx]?.id,
+                  name: v.viewName,
+                  locationLabel: v.locationLabel,
+                  viewType: v.viewType,
+                  demoVideoUrl: v.url,
+                }))
+              )
+            }
+            className={`${secondaryBtn} ml-2`}
+            data-testid="fill-demo-cameras"
+          >
+            <Camera className="w-4 h-4 text-tan" /> Fill in 3 demo cameras
+          </button>
+          <p className="text-[11px] text-neutral-400">
+            “Fill in 3 demo cameras” replaces the views above with The Line, Live Stage and Main Bar sample videos. Demo listings only.
+          </p>
         </div>
       </Section>
 

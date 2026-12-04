@@ -3,7 +3,7 @@ import { Eye, Maximize2, Minimize2, Radio, Server, VideoOff, VolumeX } from 'luc
 import { CameraAngle } from '../types.ts';
 import { relayPath, useRelayStatus } from '../services/relayService.ts';
 import { RelayVideo, RelayVideoState } from './RelayVideo.tsx';
-import { cleanDemoVideoUrl } from '../utils/demoFeed.ts';
+import { cleanDemoVideoUrl, demoPosterFor } from '../utils/demoFeed.ts';
 import { PUBLIC_VIEWER_THRESHOLD, useAnalyticsAccess, useLiveViewerCount, useWatchPresence, viewerCountLabel } from '../services/analyticsService.ts';
 
 interface LiveCameraCanvasProps {
@@ -206,6 +206,7 @@ const DemoVideo: React.FC<{ src: string; onState: (s: RelayVideoState) => void }
       <video
         ref={ref}
         src={src}
+        poster={demoPosterFor(src) || undefined}
         className="w-full h-full object-cover bg-black"
         autoPlay
         loop
