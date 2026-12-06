@@ -306,10 +306,10 @@ export const AdminBarForm: React.FC<AdminBarFormProps> = ({
   return (
     <form onSubmit={handleSubmit} className="space-y-4 max-w-3xl mx-auto" data-testid="admin-bar-form">
       <div className="flex items-center justify-between gap-3">
-        <button type="button" onClick={onCancel} className={secondaryBtn}>
-          <ArrowLeft className="w-4 h-4" /> Back to bars
+        <button type="button" onClick={onCancel} className={`${secondaryBtn} shrink-0 whitespace-nowrap`}>
+          <ArrowLeft className="w-4 h-4" /> Back
         </button>
-        <h2 className="text-lg sm:text-xl font-black text-neutral-100 truncate">
+        <h2 className="min-w-0 text-lg sm:text-xl font-black text-neutral-100 truncate">
           {isNew ? 'Add a bar' : `Edit ${existing?.name}`}
         </h2>
       </div>

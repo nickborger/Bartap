@@ -792,11 +792,8 @@ export default function App() {
             <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-r from-neutral-900 via-neutral-900 to-neutral-800/60 border border-neutral-800 p-4 sm:p-6 shadow-xl">
               <div className="max-w-4xl space-y-2.5 sm:space-y-3">
                 <div className="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-semibold tracking-wider text-neutral-300">
-                  <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                  <span>{`${activeCityMeta.displayName} · 24/7 Live Video Feeds · Free for Everyone`}</span>
-                  <span className="px-2 py-0.5 rounded-full bg-neutral-800 border border-neutral-700 text-neutral-200 font-mono text-[10px]">
-                    ✦ Subscribed Partner Network
-                  </span>
+                  <span className="w-2 h-2 rounded-full bg-red-500 shrink-0" />
+                  <span className="min-w-0 break-words">{`${activeCityMeta.displayName} · Live bar video · Free for everyone`}</span>
                 </div>
 
                 <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight leading-tight">
@@ -805,7 +802,7 @@ export default function App() {
                 </h1>
 
                 <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed max-w-3xl">
-                  {`Streaming continuous real-time video feeds across ${selectedCity} (${activeCityMeta.popularDistricts?.slice(0, 3).join(', ')}). Check door lines, crowd density, and exclusive deals.`}
+                  {`See ${selectedCity} bars on live video when their cameras are on (video only, no sound), plus specials, cover and what's happening tonight.`}
                 </p>
 
                 {/* Quick stats row */}
@@ -813,24 +810,19 @@ export default function App() {
                   <div className="flex items-center gap-1.5">
                     <Radio className="w-3.5 h-3.5 text-red-500" />
                     <span>
-                      {cityBars.length} {selectedCity} Partner Bars ·{' '}
-                      {cityBars.reduce((sum, b) => sum + b.cameras.length, 0)} Camera Feeds
+                      {cityBars.length} {selectedCity} {cityBars.length === 1 ? 'bar' : 'bars'} ·{' '}
+                      {cityBars.reduce((sum, b) => sum + b.cameras.length, 0)} cameras
                     </span>
                   </div>
                   <span className="text-neutral-600 hidden sm:inline">·</span>
                   <button
                     onClick={() => setIsRelayNetworkOpen(true)}
                     className="flex items-center gap-1.5 text-neutral-200 hover:underline cursor-pointer font-mono"
-                    title={`View ${selectedCity} Edge Cloud Relays`}
+                    title="See which cameras are streaming"
                   >
                     <Server className="w-3.5 h-3.5 text-neutral-300" />
-                    <span>{activeCityMeta.relayPoP}</span>
+                    <span>Camera status</span>
                   </button>
-                  <span className="text-neutral-600 hidden sm:inline">·</span>
-                  <div className="flex items-center gap-1.5 text-neutral-300">
-                    <Radio className="w-3.5 h-3.5 text-red-500 animate-pulse" />
-                    <span>{cityBars.length} Partners Online</span>
-                  </div>
                   <span className="text-neutral-600 hidden sm:inline">·</span>
                   <button
                     onClick={handleOpenBusinessPlatform}

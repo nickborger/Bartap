@@ -355,7 +355,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <X className="w-5 h-5" />
           </button>
 
-          <div className="text-[10px] font-mono uppercase tracking-wider text-neutral-300 font-bold mb-2 pr-10">
+          <div className="text-[10px] font-mono uppercase tracking-wider text-neutral-300 font-bold mb-3 pr-12 min-h-[2.25rem] flex items-center">
             Secure Authentication Portal
           </div>
           <div className="grid grid-cols-2 gap-2 p-1 bg-neutral-950 rounded-2xl border border-neutral-800">

@@ -66,26 +66,27 @@ export const LiveFeedViewerModal: React.FC<LiveFeedViewerModalProps> = ({
       >
         {/* Header Bar */}
         <div className="px-4 sm:px-5 py-3 bg-neutral-950 border-b border-neutral-800 flex items-center justify-between gap-2 sm:gap-3 shrink-0">
-          <div className="flex items-center gap-2.5">
-            <span className="p-1.5 rounded-lg bg-red-600 text-white animate-pulse">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+            <span className="hidden min-[400px]:inline-flex shrink-0 p-1.5 rounded-lg bg-red-600 text-white">
               <Radio className="w-4 h-4" />
             </span>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
-                  {bar.name} · Live Tap Feed
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2 min-w-0">
+                <h2 className="text-base sm:text-lg font-bold text-white tracking-tight truncate min-w-0" title={bar.name}>
+                  {bar.name}
+                  <span className="hidden sm:inline"> · Live Tap Feed</span>
                 </h2>
-                <span className="px-2 py-0.5 rounded bg-neutral-800 text-neutral-200 font-mono text-xs border border-neutral-700">
+                <span className="hidden sm:inline shrink-0 max-w-[10rem] truncate px-2 py-0.5 rounded bg-neutral-800 text-neutral-200 font-mono text-xs border border-neutral-700">
                   {bar.neighborhood}
                 </span>
               </div>
-              <p className="text-xs text-neutral-400 hidden sm:block">
-                Streaming live from Tallahassee, FL · {bar.cameras.length} camera angles
+              <p className="text-xs text-neutral-400 hidden sm:block truncate">
+                {bar.neighborhood ? `${bar.neighborhood} · ` : ''}{bar.cameras.length} camera {bar.cameras.length === 1 ? 'view' : 'views'} · video only, no sound
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <TapInButton
               onTapIn={onToggleTapIn}
               isTappedIn={isTappedIn}
@@ -170,9 +171,9 @@ export const LiveFeedViewerModal: React.FC<LiveFeedViewerModalProps> = ({
                     }`}
                   >
                     <span
-                      className={`w-2 h-2 rounded-full ${active ? 'bg-neutral-950' : 'bg-red-500'}`}
+                      className={`shrink-0 w-2 h-2 rounded-full ${active ? 'bg-neutral-950' : 'bg-red-500'}`}
                     />
-                    {cam.name}
+                    <span className="max-w-[12rem] truncate">{cam.name}</span>
                   </button>
                 );
               })}

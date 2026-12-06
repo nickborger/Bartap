@@ -172,11 +172,10 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={onOpenRelayNetwork}
               className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white text-xs font-mono border border-neutral-800 transition cursor-pointer min-h-[36px]"
-              title="Cloud Camera Relay Network (44 Installed Feeds)"
+              title="Live cameras"
             >
-              <span className="w-2 h-2 rounded-full bg-tan animate-pulse" />
               <Server className="w-3.5 h-3.5 text-neutral-300" />
-              <span>Relays (44)</span>
+              <span>Cameras</span>
             </button>
           )}
 

@@ -111,14 +111,17 @@ export const BarProfileModal: React.FC<BarProfileModalProps> = ({
           className="relative w-full max-w-4xl bg-neutral-900 border border-neutral-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[94dvh] text-neutral-100"
           onClick={(e) => e.stopPropagation()}
         >
-          {/* Close Button */}
-          <button
-            onClick={onClose}
-            className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 p-2 rounded-full bg-neutral-950/75 hover:bg-neutral-800 text-neutral-300 hover:text-white transition backdrop-blur-md border border-white/10 min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer"
-            aria-label="Close Profile"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          {/* Top bar: name + close, outside the scrolling area so nothing slides under it */}
+          <div className="shrink-0 flex items-center justify-between gap-3 pl-4 pr-2 py-1.5 border-b border-neutral-800 bg-neutral-900">
+            <span className="min-w-0 truncate text-sm font-bold text-neutral-200" title={bar.name}>{bar.name}</span>
+            <button
+              onClick={onClose}
+              className="shrink-0 p-2 rounded-full hover:bg-neutral-800 text-neutral-300 hover:text-white transition min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer"
+              aria-label="Close Profile"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
 
           {/* Single Smooth Scrollable Profile Wrapper */}
           <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain custom-scrollbar">
@@ -168,7 +171,7 @@ export const BarProfileModal: React.FC<BarProfileModalProps> = ({
 
                 <span className="text-[11px] font-mono text-neutral-200 font-semibold px-2 py-0.5 rounded bg-neutral-800 border border-neutral-700 flex items-center gap-1 shrink-0">
                   <Radio className="w-3 h-3 text-red-500" />
-                  24/7 Live Feed
+                  Video only · no sound
                 </span>
               </div>
             )}

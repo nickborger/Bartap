@@ -82,8 +82,8 @@ export const NeighborhoodFilter: React.FC<NeighborhoodFilterProps> = ({
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder={`Search city, bar name, district, or drink specials (e.g. "${cityName}", "Austin", "Tiki", "Happy Hour")...`}
-            className="w-full pl-10 pr-24 py-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-copper text-sm shadow-inner"
+            placeholder="Search bars, areas or specials"
+            className="w-full min-w-0 pl-10 pr-24 py-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-copper text-base sm:text-sm shadow-inner text-ellipsis"
           />
 
           <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">

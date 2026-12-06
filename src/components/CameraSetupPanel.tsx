@@ -533,9 +533,9 @@ export const CameraSetupPanel: React.FC<CameraSetupPanelProps> = ({ bar, onCamer
                   {st?.live ? <Radio className="w-3 h-3" /> : null}
                   {st?.live ? 'Live' : on ? 'Offline' : 'Turned off'}
                 </span>
-                <div className="flex-1 min-w-0">
-                  <div className="text-sm font-bold text-neutral-100 truncate">{cam.name}</div>
-                  <div className="text-[11px] text-neutral-500">
+                <div className="flex-1 min-w-[9rem] basis-[9rem]">
+                  <div className="text-sm font-bold text-neutral-100 truncate" title={cam.name}>{cam.name}</div>
+                  <div className="text-[11px] text-neutral-500 break-words">
                     {st?.live
                       ? `${st.viewers} watching · ${st.video || 'video'}${st.video === 'H265' ? ' (set the camera to H.264 so every phone can play it)' : ''}`
                       : on
@@ -543,6 +543,7 @@ export const CameraSetupPanel: React.FC<CameraSetupPanelProps> = ({ bar, onCamer
                         : 'Viewers see “Camera turned off”'}
                   </div>
                 </div>
+                <div className="flex items-center gap-2 ml-auto shrink-0">
                 <button
                   type="button"
                   onClick={() => setCam(cam.id, { status: on ? 'STANDBY' : 'LIVE' })}
@@ -562,6 +563,7 @@ export const CameraSetupPanel: React.FC<CameraSetupPanelProps> = ({ bar, onCamer
                 >
                   {open ? 'Close' : 'Connect'}
                 </button>
+                </div>
               </div>
 
               {open && (

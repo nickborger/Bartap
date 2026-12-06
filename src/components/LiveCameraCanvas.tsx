@@ -100,14 +100,14 @@ export const LiveCameraCanvas: React.FC<LiveCameraCanvasProps> = ({
             <img src={baseImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-25 blur-sm scale-105" />
           )}
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/70 to-black/90" />
-          <div className="relative h-full flex flex-col items-center justify-center text-center px-6">
-            <div className="w-12 h-12 rounded-full border border-copper/50 bg-black/60 flex items-center justify-center mb-3">
+          <div className="relative h-full flex flex-col items-center justify-center text-center px-6 pt-8 pb-12">
+            <div className="hidden min-[360px]:flex shrink-0 w-12 h-12 rounded-full border border-copper/50 bg-black/60 flex items-center justify-center mb-3">
               <VideoOff className="w-5 h-5 text-copper" />
             </div>
             <div className={`font-black text-neutral-100 ${isCompact ? 'text-sm' : 'text-base'}`} data-testid="camera-offline">
               {offlineTitle}
             </div>
-            {offlineText && !isCompact && <p className="text-xs text-neutral-400 mt-1 max-w-xs">{offlineText}</p>}
+            {offlineText && !isCompact && <p className="text-xs text-neutral-400 mt-1 max-w-xs line-clamp-2">{offlineText}</p>}
           </div>
         </div>
       )}
@@ -151,10 +151,10 @@ export const LiveCameraCanvas: React.FC<LiveCameraCanvasProps> = ({
 
       {/* Bottom controls */}
       <div className="absolute bottom-0 inset-x-0 p-3 flex items-center justify-between gap-2 bg-gradient-to-t from-black/70 to-transparent">
-        <div className="text-[10px] text-neutral-400 truncate">
+        <div className="text-[10px] text-neutral-400 truncate min-w-0">
           {isDemo ? `${barName} · Sample video, not a real venue or a live camera` : barName}
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 shrink-0">
           {showVideo && (
             <span className="p-1.5 rounded-lg bg-black/60 border border-neutral-800 text-neutral-500" title={isDemo ? 'Sample video with no sound.' : 'Video only. Bar Tap cameras never carry sound.'}>
               <VolumeX className="w-4 h-4" />

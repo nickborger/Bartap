@@ -34,14 +34,13 @@ export const LiveMultiCamBar: React.FC<LiveMultiCamBarProps> = ({
             <button
               onClick={onOpenRelayModal}
               className="text-[11px] font-mono text-neutral-300 hover:text-white flex items-center gap-1 cursor-pointer hover:underline"
-              title={`Inspect ${currentCity} Cloud Relay Nodes`}
+              title="See which cameras are streaming"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-tan animate-pulse" />
-              <span>Edge Relays Active</span>
+              <span>Camera status</span>
             </button>
           )}
           <span className="text-[11px] font-mono text-neutral-400 hidden sm:inline">
-            {`${bars.length} venues streaming live 24/7`}
+            {`${bars.length} ${bars.length === 1 ? 'venue' : 'venues'}`}
           </span>
         </div>
       </div>
@@ -74,13 +73,10 @@ export const LiveMultiCamBar: React.FC<LiveMultiCamBarProps> = ({
                     DEMO
                   </span>
                 ) : (
-                  <span className="px-1.5 py-0.5 rounded bg-red-600 text-white text-[9px] font-bold font-mono tracking-wider animate-pulse">
-                    LIVE
+                  <span className="px-1.5 py-0.5 rounded bg-black/70 text-neutral-200 text-[9px] font-bold font-mono tracking-wider">
+                    {`${bar.cameras.length} CAM${bar.cameras.length === 1 ? '' : 'S'}`}
                   </span>
                 )}
-                <span className="px-1.5 py-0.5 rounded bg-black/60 text-neutral-300 text-[9px] font-mono backdrop-blur-xs">
-                  {`${primaryCam?.fps || 30}fps`}
-                </span>
               </div>
 
               <div className="absolute bottom-2 left-2 right-2 flex items-end justify-between gap-2 text-white">
