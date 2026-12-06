@@ -736,9 +736,9 @@ export default function App() {
       {currentBusinessOwner && (
         <div className="bg-tan text-neutral-950 border-b border-tan px-3 sm:px-6 py-1.5 text-xs font-bold shadow-md">
           <div className="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <div className="flex items-center gap-2 min-w-0">
-              <Building2 className="w-4 h-4 text-neutral-950 shrink-0" />
-              <span className="truncate">
+            <div className="flex items-start sm:items-center gap-2 min-w-0 w-full sm:w-auto">
+              <Building2 className="w-4 h-4 text-neutral-950 shrink-0 mt-0.5 sm:mt-0" />
+              <span className="min-w-0 break-words leading-snug">
                 Operator:{' '}
                 <strong className="underline">{currentBusinessOwner.name}</strong> (
                 {currentBusinessOwner.role} ·{' '}

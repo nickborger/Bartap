@@ -62,9 +62,9 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   return (
     <header className="sticky top-0 z-30 w-full bg-neutral-950/90 backdrop-blur-md border-b border-neutral-800/80">
-      <div className="max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-8 h-14 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
+      <div className="max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-8 min-h-14 py-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-2 sm:gap-4">
         {/* Zone 1: Brand Title & City Selector */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <a
             href="#"
             onClick={(e) => {
@@ -185,7 +185,8 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={onOpenCredits}
               data-testid="open-credits"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-copper/60 text-tan text-xs font-black transition cursor-pointer min-h-[36px] whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-copper/60 text-tan text-xs font-black transition cursor-pointer min-h-[36px] min-w-[36px] whitespace-nowrap shrink-0"
+              aria-label="My credits"
               title="My credits"
             >
               <Coins className="w-3.5 h-3.5 shrink-0" />
@@ -198,11 +199,12 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={onOpenAdmin}
               data-testid="open-admin"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-copper hover:bg-tan text-ink text-xs font-black transition cursor-pointer min-h-[36px] whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-copper hover:bg-tan text-ink text-xs font-black transition cursor-pointer min-h-[36px] min-w-[36px] whitespace-nowrap shrink-0"
               title="Admin: add and manage bars"
+              aria-label="Admin"
             >
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-              <span>Admin</span>
+              <span className="hidden sm:inline">Admin</span>
             </button>
           )}
 
@@ -210,11 +212,12 @@ export const Header: React.FC<HeaderProps> = ({
           {currentBusinessOwner ? (
             <button
               onClick={onOpenBusinessPlatform}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-neutral-100 text-xs font-bold border border-neutral-700 transition cursor-pointer min-h-[36px]"
+              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-neutral-100 text-xs font-bold border border-neutral-700 transition cursor-pointer min-h-[36px] min-w-[36px] shrink-0"
+              aria-label="Business Suite"
               title={`Logged in as ${currentBusinessOwner.name} (${currentBusinessOwner.role})`}
             >
               <Building2 className="w-3.5 h-3.5 text-neutral-300 shrink-0" />
-              <span className="max-w-[80px] sm:max-w-[100px] truncate">{currentBusinessOwner.name}</span>
+              <span className="hidden sm:inline max-w-[100px] truncate">{currentBusinessOwner.name}</span>
             </button>
           ) : (
             <button
@@ -231,7 +234,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* DISTINCT SIGN IN 2: PATRON SIGN IN */}
           <button
             onClick={() => onOpenAuth('user')}
-            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 text-xs font-semibold transition cursor-pointer min-h-[36px] whitespace-nowrap"
+            className="flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 text-xs font-semibold transition cursor-pointer min-h-[36px] min-w-[36px] whitespace-nowrap shrink-0"
             title={currentUser ? `Patron Account: ${currentUser.name}` : 'Patron Sign In'}
           >
             {currentUser ? (

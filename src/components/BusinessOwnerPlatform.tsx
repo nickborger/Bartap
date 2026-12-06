@@ -704,33 +704,33 @@ export const BusinessOwnerPlatform: React.FC<BusinessOwnerPlatformProps> = ({
         {/* Main Command Bar Row */}
         <div className="max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
           {/* Brand + Venue Selector */}
-          <div className="flex items-center gap-3.5">
+          <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 w-full sm:w-auto">
             <div className="w-10 h-10 rounded-2xl bg-copper text-ink font-black flex items-center justify-center text-base shadow-lg shadow-black/20 shrink-0">
               <Building2 className="w-5 h-5 text-neutral-950" />
             </div>
 
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-200 font-extrabold flex items-center gap-1">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-200 font-extrabold flex items-center gap-1 whitespace-nowrap">
                   <ShieldCheck className="w-3.5 h-3.5 text-neutral-200" />
                   Bar Tap Business Platform
                 </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-neutral-600" />
-                <span className="text-[10px] font-mono text-neutral-400 uppercase">
+                <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-neutral-600" />
+                <span className="hidden sm:inline text-[10px] font-mono text-neutral-400 uppercase">
                   {selectedBar.city} Hub
                 </span>
               </div>
 
               {/* Venue Switcher Dropdown */}
-              <div className="flex items-center gap-2 mt-0.5">
+              <div className="flex items-center gap-2 mt-0.5 min-w-0">
                 <select
                   value={selectedBarId}
                   onChange={(e) => handleSelectBar(e.target.value)}
-                  className="bg-neutral-950 hover:bg-neutral-900 text-white font-extrabold text-sm sm:text-base border border-neutral-700 hover:border-neutral-500 rounded-xl px-2.5 py-1 focus:outline-none focus:ring-1 focus:ring-copper transition cursor-pointer"
+                  className="min-w-0 flex-1 sm:flex-none w-full sm:w-auto max-w-full truncate bg-neutral-950 hover:bg-neutral-900 text-white font-extrabold text-sm sm:text-base border border-neutral-700 hover:border-neutral-500 rounded-xl px-2.5 py-1 focus:outline-none focus:ring-1 focus:ring-copper transition cursor-pointer"
                 >
                   {bars.map((b) => (
                     <option key={b.id} value={b.id}>
-                      {b.name} · {b.neighborhood} ({b.city})
+                      {b.name}{b.neighborhood && b.neighborhood !== b.city ? ` · ${b.neighborhood}` : ''}
                     </option>
                   ))}
                 </select>
@@ -739,7 +739,7 @@ export const BusinessOwnerPlatform: React.FC<BusinessOwnerPlatformProps> = ({
                 {websiteVerification?.isVerified ? (
                   <button
                     onClick={() => setActiveTab('profile_verify')}
-                    className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-neutral-800 border border-neutral-700 text-neutral-200 text-[11px] font-mono font-bold hover:bg-neutral-700 transition cursor-pointer"
+                    className="shrink-0 flex items-center gap-1 px-2 py-0.5 rounded-lg bg-neutral-800 border border-neutral-700 text-neutral-200 text-[11px] font-mono font-bold hover:bg-neutral-700 transition cursor-pointer"
                     title="Official Verified Venue & Website"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5 text-neutral-200" />
@@ -748,7 +748,7 @@ export const BusinessOwnerPlatform: React.FC<BusinessOwnerPlatformProps> = ({
                 ) : (
                   <button
                     onClick={() => setIsQuickVerifyOpen(true)}
-                    className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-neutral-800 border border-neutral-700 text-neutral-300 text-[11px] font-mono font-bold hover:bg-neutral-700 transition cursor-pointer"
+                    className="shrink-0 flex items-center gap-1 px-2 py-0.5 rounded-lg bg-neutral-800 border border-neutral-700 text-neutral-300 text-[11px] font-mono font-bold hover:bg-neutral-700 transition cursor-pointer"
                     title="Verify Your Official Venue Website"
                   >
                     <ShieldAlert className="w-3.5 h-3.5 text-neutral-300" />
