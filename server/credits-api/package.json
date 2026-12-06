@@ -1,0 +1,19 @@
+{
+  "name": "bartap-credits-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bar Tap check-ins and credits API. Runs on the Oracle VM behind Caddy at /api/.",
+  "main": "server.cjs",
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node selftest.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "firebase-admin": "^13.0.2",
+    "qrcode": "^1.5.4"
+  }
+}

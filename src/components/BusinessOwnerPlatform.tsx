@@ -73,6 +73,9 @@ import {
 import { LiveCameraCanvas } from './LiveCameraCanvas.tsx';
 import { CameraSetupPanel } from './CameraSetupPanel.tsx';
 import { VenueAnalytics } from './VenueAnalytics.tsx';
+import OwnerCreditTools from './credits/OwnerCreditTools.tsx';
+import { QrCode as CheckInQrIcon } from 'lucide-react';
+import { auth } from '../firebase.ts';
 import { useLiveViewerCount } from '../services/analyticsService.ts';
 import { SocialLinksEditor } from './SocialLinks.tsx';
 import { SOCIAL_LABELS, SocialPlatform, normalizeSocialDrafts, socialDraftsFrom } from '../utils/socialLinks.ts';
@@ -117,6 +120,7 @@ export const BusinessOwnerPlatform: React.FC<BusinessOwnerPlatformProps> = ({
     | 'hours_events'
     | 'telemetry'
     | 'analytics'
+    | 'checkins'
     | 'reviews'
     | 'profile_verify'
     | 'account'
@@ -943,6 +947,19 @@ export const BusinessOwnerPlatform: React.FC<BusinessOwnerPlatformProps> = ({
           >
             <Activity className="w-3.5 h-3.5" />
             <span>Viewers & Analytics</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('checkins')}
+            data-testid="owner-tab-checkins"
+            className={`px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+              activeTab === 'checkins'
+                ? 'bg-copper text-ink font-black shadow-sm'
+                : 'text-neutral-400 hover:text-white hover:bg-neutral-800/60'
+            }`}
+          >
+            <CheckInQrIcon className="w-3.5 h-3.5" />
+            <span>Check-ins & Rewards</span>
           </button>
 
           <button
@@ -2012,6 +2029,18 @@ export const BusinessOwnerPlatform: React.FC<BusinessOwnerPlatformProps> = ({
         {activeTab === 'analytics' && (
           <div className="bg-neutral-900 border border-neutral-800 rounded-3xl p-5">
             <VenueAnalytics barId={selectedBar.id} barName={selectedBar.name} audience="owner" />
+          </div>
+        )}
+
+        {/* =========================================================================
+            TAB: CHECK-INS & REWARDS (code screen, confirm codes, rewards, counts only)
+            ========================================================================= */}
+        {activeTab === 'checkins' && (
+          <div className="bg-neutral-900 border border-neutral-800 rounded-3xl p-5">
+            <OwnerCreditTools
+              bars={[{ id: selectedBar.id, name: selectedBar.name }, ...bars.filter((b) => b.id !== selectedBar.id).map((b) => ({ id: b.id, name: b.name }))]}
+              uid={auth.currentUser?.uid ?? owner.id}
+            />
           </div>
         )}
 

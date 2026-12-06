@@ -36,6 +36,7 @@ import { resolveBarImage } from '../data/bundledImages.ts';
 import { AdminBarForm } from './AdminBarForm.tsx';
 import { AdminChatReports } from './AdminChatReports.tsx';
 import { VenueAnalytics } from './VenueAnalytics.tsx';
+import AdminCreditsTab from './credits/AdminCreditsTab.tsx';
 import { syncBarOwners } from '../services/analyticsService.ts';
 import { ChatReport, subscribeToChatReports } from '../services/chatService.ts';
 import { Field, Section, dangerBtn, errorMessage, inputCls, primaryBtn, secondaryBtn } from './AdminUi.tsx';
@@ -50,7 +51,7 @@ interface AdminPanelProps {
 }
 
 type View = { kind: 'list' } | { kind: 'add' } | { kind: 'edit'; barId: string } | { kind: 'cameras'; barId: string };
-type Tab = 'bars' | 'owners' | 'reports' | 'analytics';
+type Tab = 'bars' | 'owners' | 'reports' | 'analytics' | 'credits';
 
 export const AdminPanel: React.FC<AdminPanelProps> = ({ adminUid, bars, usingBuiltIn, legacyOverrides }) => {
   const [tab, setTab] = useState<Tab>('bars');
@@ -220,8 +221,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ adminUid, bars, usingBui
             <p className="text-xs text-neutral-400">Add and manage bars and owners. Changes go live for everyone right away.</p>
           </div>
         </div>
-        <div className="flex bg-neutral-900 border border-neutral-800 rounded-xl p-1">
-          {(['bars', 'owners', 'reports', 'analytics'] as Tab[]).map((t) => (
+        <div className="flex flex-wrap bg-neutral-900 border border-neutral-800 rounded-xl p-1">
+          {(['bars', 'owners', 'reports', 'analytics', 'credits'] as Tab[]).map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
@@ -236,7 +237,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ adminUid, bars, usingBui
                   ? `Owners${requests.length ? ` · ${requests.length} new` : ''}`
                   : t === 'reports'
                     ? `Chat reports${reports.length ? ` · ${reports.length}` : ''}`
-                    : 'Analytics'}
+                    : t === 'analytics'
+                      ? 'Analytics'
+                      : 'Credits'}
             </button>
           ))}
         </div>
@@ -352,6 +355,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ adminUid, bars, usingBui
             </div>
           )}
         </>
+      ) : tab === 'credits' ? (
+        <AdminCreditsTab adminUid={adminUid} bars={(usingBuiltIn ? [] : bars).map((b) => ({ id: b.id, name: b.name }))} />
       ) : tab === 'analytics' ? (
         <AdminAnalyticsTab
           adminUid={adminUid}

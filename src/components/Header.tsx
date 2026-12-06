@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Building2,
+  Coins,
   Crown,
   Heart,
   Radio,
@@ -34,6 +35,8 @@ interface HeaderProps {
   onSetCityModalOpen?: (open: boolean) => void;
   /** Shown only to accounts with role "admin" */
   onOpenAdmin?: () => void;
+  /** Opens "My credits" (signed-in patrons). */
+  onOpenCredits?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -55,6 +58,7 @@ export const Header: React.FC<HeaderProps> = ({
   isCityModalOpen,
   onSetCityModalOpen,
   onOpenAdmin,
+  onOpenCredits,
 }) => {
   return (
     <header className="sticky top-0 z-30 w-full bg-neutral-950/90 backdrop-blur-md border-b border-neutral-800/80">
@@ -173,6 +177,19 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="w-2 h-2 rounded-full bg-tan animate-pulse" />
               <Server className="w-3.5 h-3.5 text-neutral-300" />
               <span>Relays (44)</span>
+            </button>
+          )}
+
+          {/* My credits (signed-in patrons) */}
+          {onOpenCredits && (
+            <button
+              onClick={onOpenCredits}
+              data-testid="open-credits"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-copper/60 text-tan text-xs font-black transition cursor-pointer min-h-[36px] whitespace-nowrap"
+              title="My credits"
+            >
+              <Coins className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">My credits</span>
             </button>
           )}
 

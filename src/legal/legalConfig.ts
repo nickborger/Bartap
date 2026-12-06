@@ -16,7 +16,7 @@ export const CONTACT_EMAIL = 'BarTapTallahassee@gmail.com';
 export const OPERATOR_NAME = 'Bar Tap';
 
 /** The people who founded Bar Tap, in the order they are shown. */
-export const FOUNDERS = ['Nicholas Borger', 'Emery Smith'];
+export const FOUNDERS = ['Nicholas Borger'];
 
 /** The founders as one line of text, for example "Nicholas Borger and Emery Smith". */
 export const FOUNDERS_TEXT =
@@ -29,7 +29,7 @@ export const OPERATOR_LOCATION = 'Tallahassee, Florida';
 export const SITE_URL = 'https://bartap.duckdns.org';
 
 /** The date these versions take effect. Change it whenever you change either page. */
-export const LEGAL_EFFECTIVE_DATE = 'November 27, 2026';
+export const LEGAL_EFFECTIVE_DATE = 'December 6, 2026';
 
 /** Minimum age to use Bar Tap (the legal drinking age in Florida and across the U.S.). */
 export const MINIMUM_AGE = 21;

@@ -138,7 +138,8 @@ const PrivacyPolicy: React.FC = () => (
       <P>
         <B>Your location (only if you allow it).</B> If you let your browser share your location, the app uses it
         to sort bars by distance and suggest your city. It is saved only on your own device (in your browser's
-        storage), not on our servers. You can turn it off any time in your browser or phone settings. If you are
+        storage), not on our servers (the one exception is checking in at a bar, explained below). You can turn it
+        off any time in your browser or phone settings. If you are
         not signed in, your tap-ins and chosen city are also saved only on your device.
       </P>
 
@@ -163,6 +164,13 @@ const PrivacyPolicy: React.FC = () => (
       <P>
         <B>What we do not collect:</B> payment details (Bar Tap is free), your contacts, your microphone, or your
         camera. Bar Tap never turns on your device's camera or microphone.
+      </P>
+      <P>
+        <B>When you check in at a bar.</B> If check-ins are on and you tap Check in, your phone shares its location
+        with Bar Tap once, for that check-in only. Our server uses it to confirm you're within about 100 meters of the
+        bar and then keeps only the distance (and how precise your phone said it was), not your exact location. We
+        keep the bar, the night and time of the check-in, and the credits you earn and use, so we can show your
+        balance and history and stop faked check-ins. Bar owners only see counts, never who checked in.
       </P>
     </Section>
 
@@ -495,31 +503,66 @@ const TermsOfUse: React.FC = () => (
       </P>
     </Section>
 
-    <Section id="acceptable-use" title="8. Things you may not do">
+    <Section id="check-ins-credits" title="8. Check-ins and credits">
+      <P>
+        When Bar Tap turns it on, you can check in at a bar on Bar Tap and earn credits. To check in you must be at
+        the bar: we check your phone's location once, when you tap Check in, plus a code shown at the bar that changes
+        every few minutes. We keep how far you were from the bar, not your exact location. Bar owners only see counts
+        (how many check-ins, when, new or returning), never who checked in.
+      </P>
+      <List>
+        <li>Credits are earned only, by checking in. They can never be bought.</li>
+        <li>Credits have no cash value and can never be exchanged for money.</li>
+        <li>Credits can't be transferred, sold or shared between accounts.</li>
+        <li>Credits expire 12 months after you earn them.</li>
+        <li>Bar credits can only be used at the bar where you earned them.</li>
+        <li>
+          Bar Tap credits, if offered, can be used at partner bars. They depend on a monthly budget, and rewards can
+          pause when that budget runs out.
+        </li>
+        <li>You can check in once per bar per night and at up to 3 bars per night.</li>
+        <li>
+          A reward is used by showing a one-time code to the bar's staff. The code expires after a few minutes, and
+          your credits are only used when staff confirm it. Rewards are provided by the bar.
+        </li>
+        <li>Bar Tap can change, pause or end the program, with notice to users.</li>
+        <li>
+          Faked check-ins (for example, faking your location or sharing check-in codes) and the credits from them can
+          be removed, and the account suspended.
+        </li>
+        <li>
+          You must be {MINIMUM_AGE} or older. Any reward that includes alcohol requires the bar to check your ID when
+          you use it.
+        </li>
+      </List>
+    </Section>
+
+    <Section id="acceptable-use" title="9. Things you may not do">
       <List>
         <li>Break any law, or use Bar Tap to harm, harass, stalk or spy on anyone.</li>
         <li>Try to get into accounts, data or parts of Bar Tap you are not allowed to use.</li>
+        <li>Fake a check-in, fake your location, or share or reuse check-in or reward codes.</li>
         <li>Scrape, copy or collect data from Bar Tap with bots or scripts, or overload the service.</li>
         <li>Interfere with Bar Tap's security, servers or video relay, or spread malware.</li>
         <li>Copy, resell or rebuild Bar Tap or its content without our written permission.</li>
       </List>
     </Section>
 
-    <Section id="drink-responsibly" title="9. Drink responsibly">
+    <Section id="drink-responsibly" title="10. Drink responsibly">
       <P>
         Bar Tap helps you find bars; it does not sell or serve alcohol. You are responsible for your own choices.
         Please drink responsibly, never drink and drive, and use a ride service or a sober driver.
       </P>
     </Section>
 
-    <Section id="our-rights" title="10. Bar Tap's name and content">
+    <Section id="our-rights" title="11. Bar Tap's name and content">
       <P>
         The Bar Tap name, logo, design and software belong to Bar Tap. Bar names, logos and photos belong to their
         owners. These Terms do not give you any right to use them beyond using Bar Tap normally.
       </P>
     </Section>
 
-    <Section id="changes-to-service" title="11. Changes and ending your use">
+    <Section id="changes-to-service" title="12. Changes and ending your use">
       <P>
         Bar Tap is a growing app. We may add, change or remove features, bars or camera feeds, or pause or stop the
         service, at any time. We may suspend or close an account that breaks these Terms or puts others at risk. You
@@ -527,7 +570,7 @@ const TermsOfUse: React.FC = () => (
       </P>
     </Section>
 
-    <Section id="no-warranties" title="12. No warranties">
+    <Section id="no-warranties" title="13. No warranties">
       <P>
         Bar Tap is provided "as is" and "as available." To the fullest extent the law allows, we make no promises
         or warranties of any kind, express or implied, including that Bar Tap will always work, be error-free or
@@ -536,7 +579,7 @@ const TermsOfUse: React.FC = () => (
       </P>
     </Section>
 
-    <Section id="liability" title="13. Limitation of liability">
+    <Section id="liability" title="14. Limitation of liability">
       <P>
         To the fullest extent the law allows, Bar Tap and the people who run it are not liable for any indirect,
         incidental, special, consequential or punitive damages, or for lost profits, data or goodwill, arising from
@@ -547,7 +590,7 @@ const TermsOfUse: React.FC = () => (
       </P>
     </Section>
 
-    <Section id="indemnity" title="14. Your responsibility to us">
+    <Section id="indemnity" title="15. Your responsibility to us">
       <P>
         If someone makes a claim against Bar Tap because of content you posted, your misuse of Bar Tap, or your
         breaking these Terms or the law, you agree to cover the reasonable costs and losses that result, including
@@ -555,7 +598,7 @@ const TermsOfUse: React.FC = () => (
       </P>
     </Section>
 
-    <Section id="governing-law" title="15. Florida law">
+    <Section id="governing-law" title="16. Florida law">
       <P>
         These Terms are governed by the laws of the State of Florida and the United States, without regard to
         conflict-of-law rules. Any dispute about Bar Tap will be handled in the state or federal courts located in
@@ -564,7 +607,7 @@ const TermsOfUse: React.FC = () => (
       </P>
     </Section>
 
-    <Section id="general" title="16. Other terms">
+    <Section id="general" title="17. Other terms">
       <List>
         <li>
           If we change these Terms, we will post the new version here and update the date at the top. If a change is
@@ -581,7 +624,7 @@ const TermsOfUse: React.FC = () => (
       </List>
     </Section>
 
-    <Section id="contact" title="17. Contact us">
+    <Section id="contact" title="18. Contact us">
       <P>
         Questions about these Terms, or want to report something? Contact us at <Contact />. Bar Tap is run from{' '}
         {OPERATOR_LOCATION}, USA.

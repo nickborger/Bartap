@@ -43,6 +43,8 @@ import { AdminPanel } from './components/AdminPanel.tsx';
 import { LegalLinks } from './components/LegalPages.tsx';
 import { AppLoadingScreen, WelcomePage } from './components/WelcomePage.tsx';
 import { getRedirectResult, onAuthStateChanged } from 'firebase/auth';
+import CheckInDialog from './components/credits/CheckInDialog.tsx';
+import MyCreditsModal from './components/credits/MyCreditsModal.tsx';
 import { doc, onSnapshot } from 'firebase/firestore';
 import { auth, db } from './firebase.ts';
 import {
@@ -207,6 +209,41 @@ export default function App() {
   const [profileBar, setProfileBar] = useState<BarLocation | null>(null);
   const [liveStreamBar, setLiveStreamBar] = useState<BarLocation | null>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  // Check-ins & credits
+  const [isCreditsOpen, setIsCreditsOpen] = useState(false);
+  // Set when someone opens the app by scanning a bar's check-in QR code
+  // (https://<site>/?checkin=<barId>&code=<6 digits>). Kept in sessionStorage
+  // so it survives a sign-in redirect.
+  const [pendingCheckIn, setPendingCheckIn] = useState<{ barId: string; code: string } | null>(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const barId = params.get('checkin');
+      if (barId && /^[A-Za-z0-9_-]{1,128}$/.test(barId)) {
+        const code = (params.get('code') || '').replace(/\D/g, '').slice(0, 6);
+        params.delete('checkin');
+        params.delete('code');
+        const rest = params.toString();
+        window.history.replaceState(null, '', window.location.pathname + (rest ? `?${rest}` : '') + window.location.hash);
+        sessionStorage.setItem('bartap.pendingCheckIn', JSON.stringify({ barId, code, at: Date.now() }));
+        return { barId, code };
+      }
+      const saved = JSON.parse(sessionStorage.getItem('bartap.pendingCheckIn') || 'null');
+      if (saved && typeof saved.barId === 'string' && Date.now() - Number(saved.at) < 15 * 60 * 1000) {
+        return { barId: saved.barId, code: String(saved.code || '') };
+      }
+    } catch {
+      /* ignore */
+    }
+    return null;
+  });
+  const clearPendingCheckIn = () => {
+    setPendingCheckIn(null);
+    try {
+      sessionStorage.removeItem('bartap.pendingCheckIn');
+    } catch {
+      /* ignore */
+    }
+  };
   const [isOwnerPortalOpen, setIsOwnerPortalOpen] = useState(false);
   const [ownerPortalTargetBarId, setOwnerPortalTargetBarId] = useState<string | undefined>();
   const [isRelayNetworkOpen, setIsRelayNetworkOpen] = useState(false);
@@ -373,6 +410,16 @@ export default function App() {
     setAuthModalTab(tab);
     setIsAuthModalOpen(true);
   };
+  // Scanned a bar's check-in QR code while signed out: ask them to sign in first (once).
+  const askedSignInForCheckIn = React.useRef(false);
+  useEffect(() => {
+    if (pendingCheckIn && authReady && !authUid && !askedSignInForCheckIn.current) {
+      askedSignInForCheckIn.current = true;
+      handleOpenAuth('user');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingCheckIn, authReady, authUid]);
+
 
   const handleOpenBusinessPlatform = () => {
     if (currentBusinessOwner) {
@@ -733,6 +780,7 @@ export default function App() {
         isCityModalOpen={isCityModalOpen}
         onSetCityModalOpen={setIsCityModalOpen}
         onOpenAdmin={isAdmin ? () => setViewMode('admin') : undefined}
+        onOpenCredits={authUid ? () => setIsCreditsOpen(true) : undefined}
       />
 
       {/* Main Container */}
@@ -1130,6 +1178,19 @@ export default function App() {
           }}
         />
       )}
+
+      {/* Check in from a scanned QR code */}
+      {pendingCheckIn && authUid && (
+        <CheckInDialog
+          barId={pendingCheckIn.barId}
+          barName={allBars.find((b) => b.id === pendingCheckIn.barId)?.name || 'this bar'}
+          initialCode={pendingCheckIn.code}
+          onClose={clearPendingCheckIn}
+        />
+      )}
+
+      {/* My credits */}
+      {isCreditsOpen && authUid && <MyCreditsModal uid={authUid} onClose={() => setIsCreditsOpen(false)} />}
 
       {/* Live Feed Theater Modal */}
       {liveStreamBar && (

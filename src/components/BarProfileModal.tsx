@@ -27,6 +27,8 @@ import { RatingModal } from './RatingModal.tsx';
 import { SocialLinksRow } from './SocialLinks.tsx';
 import { ALL_EXCLUSIVE_DEALS } from '../data/exclusiveDeals.ts';
 import { directionsUrl, telHref, trackEvent } from '../services/analyticsService.ts';
+import BarCreditsSection from './credits/BarCreditsSection.tsx';
+import { isDemoBar } from '../utils/demoFeed.ts';
 
 interface BarProfileModalProps {
   bar: BarLocation;
@@ -269,6 +271,13 @@ export const BarProfileModal: React.FC<BarProfileModalProps> = ({
                 )}
               </div>
             </div>
+
+            {/* Check in & credits (only shows when Admin turns it on, or you already have credits here) */}
+            {!isDemoBar(bar) && (
+              <div className="mt-4">
+                <BarCreditsSection barId={bar.id} barName={bar.name} onRequestSignIn={onRequestSignIn} />
+              </div>
+            )}
 
             {/* Deal Callout Banner if available */}
             {exclusiveDeal && (

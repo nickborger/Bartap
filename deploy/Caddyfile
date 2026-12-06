@@ -30,6 +30,11 @@ bartap.example.com {
 		}
 	}
 
+	# ---- Bar Tap check-ins and credits API (only answers once setup-credits-api.sh has been run) ----
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8790
+	}
+
 	# ---- The Bar Tap website ----
 	handle {
 		root * /var/www/bartap
