@@ -76,7 +76,7 @@ const FeedPreview: React.FC = () => (
         <video
           className="absolute inset-0 h-full w-full object-cover"
           src="/demo/demo-stage-loop.mp4"
-          poster="/demo/demo-stage-poster.jpg"
+          poster="hub_feather_oaks_taproom-DnQqhJNv"
           autoPlay
           muted
           loop
