@@ -64,41 +64,29 @@ const GoogleIcon: React.FC = () => (
 );
 
 /**
- * A drawn picture of what a bar page looks like: a dim room, a copper glow and the
- * "video only" labels. It is an illustration, not a real feed, and shows no made-up numbers.
+ * A preview of what a bar page looks like: the demo stage loop (stock footage, labeled
+ * "Sample footage") with the "no sound" label. It is not a real feed and shows no made-up numbers.
  */
 const FeedPreview: React.FC = () => (
   <div aria-hidden="true" className="relative w-full max-w-sm mx-auto">
     <div className="absolute -inset-6 rounded-[2.5rem] bg-copper/20 blur-3xl" />
     <div className="relative rounded-[2rem] border border-neutral-800 bg-neutral-900/90 p-3 shadow-2xl shadow-black/60 backdrop-blur">
-      {/* The "video" */}
+      {/* The "video": the demo stage loop, clearly labeled as sample footage */}
       <div className="relative aspect-[4/3] overflow-hidden rounded-[1.4rem] bg-[#120f0d]">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(201,155,114,0.45),transparent_55%),radial-gradient(ellipse_at_80%_70%,rgba(168,107,69,0.35),transparent_60%)]" />
-        {/* Pendant lights */}
-        <div className="absolute top-0 left-[18%] w-px h-[22%] bg-tan/40" />
-        <div className="absolute top-[22%] left-[18%] -translate-x-1/2 w-5 h-5 rounded-full bg-tan shadow-[0_0_30px_12px_rgba(201,155,114,0.45)]" />
-        <div className="absolute top-0 left-[50%] w-px h-[16%] bg-tan/40" />
-        <div className="absolute top-[16%] left-[50%] -translate-x-1/2 w-4 h-4 rounded-full bg-tan shadow-[0_0_26px_10px_rgba(201,155,114,0.4)]" />
-        <div className="absolute top-0 left-[80%] w-px h-[24%] bg-tan/40" />
-        <div className="absolute top-[24%] left-[80%] -translate-x-1/2 w-5 h-5 rounded-full bg-tan shadow-[0_0_30px_12px_rgba(201,155,114,0.45)]" />
-        {/* Back shelf with bottles */}
-        <div className="absolute left-[8%] right-[8%] top-[48%] flex items-end justify-between">
-          {[14, 20, 16, 22, 12, 18, 15, 21, 13, 19].map((h, i) => (
-            <span
-              key={i}
-              className="w-[5%] rounded-t-sm bg-gradient-to-t from-copper-dark/70 to-tan/50"
-              style={{ height: `${h * 1.6}px` }}
-            />
-          ))}
-        </div>
-        <div className="absolute left-[6%] right-[6%] top-[calc(48%+1px)] h-1 rounded bg-neutral-700/80" />
-        {/* Bar counter */}
-        <div className="absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-black via-[#1d1612] to-[#2a1f19]" />
-        <div className="absolute inset-x-[4%] bottom-[30%] h-1.5 rounded-full bg-gradient-to-r from-copper-dark via-tan to-copper-dark opacity-80" />
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          src="/demo/demo-stage-loop.mp4"
+          poster="/demo/demo-stage-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+        />
         {/* Labels */}
         <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-cream backdrop-blur">
           <Video className="w-3 h-3 text-tan" />
-          Live view
+          Sample footage
         </div>
         <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold text-neutral-200 backdrop-blur">
           <VolumeX className="w-3 h-3" />

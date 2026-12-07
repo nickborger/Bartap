@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { BarLocation } from '../types.ts';
 import { TapInButton } from './TapInButton.tsx';
+import { CardFeed } from './CardFeed.tsx';
 import { isDemoBar } from '../utils/demoFeed.ts';
 
 interface BarCardProps {
@@ -39,7 +40,7 @@ export const BarCard: React.FC<BarCardProps> = ({
   onOpenLiveStream,
   hasExclusiveDeal,
 }) => {
-  const [imageError, setImageError] = useState(false);
+  const [isLive, setIsLive] = useState(false);
   const featuredSpecial = bar.drinkSpecials.find((s) => s.featured) || bar.drinkSpecials[0];
 
   const getCrowdColor = (density: number) => {
@@ -55,19 +56,11 @@ export const BarCard: React.FC<BarCardProps> = ({
     >
       {/* Visual Header / Live Video Cam Preview vs Still Photo */}
       <div className="relative aspect-video w-full overflow-hidden bg-neutral-950">
-        {!imageError ? (
-          <img
-            src={bar.image}
-            alt={`${bar.name} Tallahassee`}
-            referrerPolicy="no-referrer"
-            onError={() => setImageError(true)}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <div className="w-full h-full bg-gradient-to-br from-neutral-900 via-neutral-800/40 to-neutral-950 flex items-center justify-center p-4">
-            <Radio className="w-12 h-12 text-neutral-500 animate-pulse" />
-          </div>
-        )}
+        <CardFeed
+          bar={bar}
+          onLiveChange={setIsLive}
+          className="transition-transform duration-500 group-hover:scale-105"
+        />
 
         {/* Gradient Contrast Scrim */}
         <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-black/20 to-transparent pointer-events-none" />
@@ -78,10 +71,14 @@ export const BarCard: React.FC<BarCardProps> = ({
             <span className="flex items-center gap-1.5 px-2.5 py-1 bg-amber-300 text-ink rounded-md text-[11px] font-bold tracking-wider uppercase shadow-sm" data-testid="demo-listing-badge">
               DEMO · SAMPLE VIDEO
             </span>
-          ) : (
+          ) : isLive ? (
             <span className="flex items-center gap-1.5 px-2.5 py-1 bg-red-600/90 text-white rounded-md text-[11px] font-bold tracking-wider uppercase backdrop-blur-sm shadow-sm animate-pulse">
               <Radio className="w-3 h-3" />
               LIVE FEED
+            </span>
+          ) : (
+            <span className="flex items-center gap-1.5 px-2.5 py-1 bg-black/70 text-neutral-300 rounded-md text-[11px] font-bold tracking-wider uppercase backdrop-blur-sm border border-white/10">
+              OFFLINE
             </span>
           )}
 

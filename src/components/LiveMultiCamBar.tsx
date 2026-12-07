@@ -2,6 +2,7 @@ import React from 'react';
 import { Camera, Radio, Star, Users } from 'lucide-react';
 import { BarLocation } from '../types.ts';
 import { isDemoBar } from '../utils/demoFeed.ts';
+import { CardFeed } from './CardFeed.tsx';
 
 interface LiveMultiCamBarProps {
   bars: BarLocation[];
@@ -59,12 +60,7 @@ export const LiveMultiCamBar: React.FC<LiveMultiCamBarProps> = ({
                   : 'border-neutral-800 hover:border-neutral-700'
               }`}
             >
-              <img
-                src={bar.image}
-                alt={bar.name}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              />
+              <CardFeed bar={bar} className="group-hover:scale-105 transition-transform duration-300" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
 
               <div className="absolute top-2 left-2 flex items-center gap-1">
