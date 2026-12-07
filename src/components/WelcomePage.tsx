@@ -26,8 +26,8 @@ interface WelcomePageProps {
   onOpenAuth: (tab: 'user' | 'business') => void;
 }
 
-/** The first venue shown on the welcome page. Change the words here if you add more bars. */
-const FIRST_VENUE = "Bowden's at CollegeTown";
+/** The venue name on the sample feed card in the welcome page preview. */
+const PREVIEW_VENUE = 'Sample venue';
 const CITY = OPERATOR_LOCATION.split(',')[0];
 
 /** A small tap-handle mark that sits next to the name. */
@@ -108,7 +108,7 @@ const FeedPreview: React.FC = () => (
       {/* Venue row */}
       <div className="flex items-center justify-between gap-3 px-2 pt-3 pb-1">
         <div className="min-w-0 text-left">
-          <div className="truncate text-sm font-bold text-neutral-100">{FIRST_VENUE}</div>
+          <div className="truncate text-sm font-bold text-neutral-100">{PREVIEW_VENUE}</div>
           <div className="flex items-center gap-1 text-[11px] text-neutral-400">
             <MapPin className="w-3 h-3 text-copper" />
             {CITY}
@@ -266,12 +266,6 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ authReady, onOpenAuth 
             </div>
 
             {/* First venue */}
-            <div className="mt-6 inline-flex items-center gap-2 text-sm text-neutral-300">
-              <MapPin className="w-4 h-4 text-copper" />
-              <span>
-                First venue: <span className="font-bold text-neutral-100">{FIRST_VENUE}</span>
-              </span>
-            </div>
           </div>
 
           <FeedPreview />

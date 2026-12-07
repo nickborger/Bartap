@@ -27,7 +27,7 @@ const CITY_DISTRICTS_DATA: Record<string, {
         name: 'CollegeTown',
         vibe: 'Game Days, Sports Bars & Patios',
         description:
-          'On Woodward Avenue, CollegeTown is home to Bowden\u2019s, a sports-themed restaurant with sports bar fare, cocktails and a big patio, named for FSU coaching legend Bobby Bowden.',
+          'On Woodward Avenue next to FSU, CollegeTown is the go-to strip for game days, sports bars, cocktails and big patios.',
         bestFor: 'Watching the game, cocktails, patio hangs, groups before and after home games',
       },
     ],
