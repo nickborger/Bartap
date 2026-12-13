@@ -64,19 +64,19 @@ const GoogleIcon: React.FC = () => (
 );
 
 /**
- * A preview of what a bar page looks like: the demo stage loop (stock footage, labeled
- * "Sample footage") with the "no sound" label. It is not a real feed and shows no made-up numbers.
+ * A preview of what a bar page looks like: a high, wide sample view looking down over a packed
+ * venue floor (stock footage, labeled "Sample footage") with the "no sound" label. It is not a real feed and shows no made-up numbers.
  */
 const FeedPreview: React.FC = () => (
-  <div aria-hidden="true" className="relative w-full max-w-sm mx-auto">
+  <div aria-hidden="true" className="relative w-full max-w-md sm:max-w-xl lg:max-w-none mx-auto">
     <div className="absolute -inset-6 rounded-[2.5rem] bg-copper/20 blur-3xl" />
     <div className="relative rounded-[2rem] border border-neutral-800 bg-neutral-900/90 p-3 shadow-2xl shadow-black/60 backdrop-blur">
-      {/* The "video": the demo stage loop, clearly labeled as sample footage */}
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[1.4rem] bg-[#120f0d]">
+      {/* The "video": a high, wide sample view of a packed venue floor, clearly labeled as sample footage */}
+      <div className="relative aspect-[4/3] sm:aspect-video overflow-hidden rounded-[1.4rem] bg-[#120f0d]">
         <video
           className="absolute inset-0 h-full w-full object-cover"
-          src="/demo/demo-stage-loop.mp4"
-          poster="hub_feather_oaks_taproom-DnQqhJNv"
+          src="/demo/demo-crowd-overhead-loop.mp4"
+          poster="/demo/demo-crowd-overhead-poster.jpg"
           autoPlay
           muted
           loop
@@ -91,6 +91,10 @@ const FeedPreview: React.FC = () => (
         <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold text-neutral-200 backdrop-blur">
           <VolumeX className="w-3 h-3" />
           No sound
+        </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/60 to-transparent" />
+        <div className="absolute bottom-3 left-3 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold text-neutral-200 backdrop-blur">
+          High wide view · packed floor
         </div>
       </div>
       {/* Venue row */}
@@ -173,7 +177,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ authReady, onOpenAuth 
 
       {/* Top bar */}
       <header className="relative z-10">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <TapMark className="w-8 h-8" />
             <span className="text-lg font-black tracking-tight">
@@ -192,10 +196,10 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ authReady, onOpenAuth 
 
       <main className="relative z-10 flex-1" data-testid="welcome-page">
         {/* Hero */}
-        <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-14 lg:pt-14 lg:pb-20 grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-16 items-center">
+        <section className="max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-14 lg:pt-14 lg:pb-20 grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-12 lg:gap-12 xl:gap-16 items-center">
           <div className="text-center lg:text-left">
             <Logo className="sr-only" />
-            <h2 className="text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[4.25rem] font-black tracking-tight text-neutral-100">
+            <h2 className="text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[3.6rem] xl:text-[4.25rem] font-black tracking-tight text-neutral-100">
               See the room
               <br />
               <span className="bg-gradient-to-r from-tan via-copper to-tan bg-clip-text text-transparent">before you go.</span>
@@ -261,7 +265,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ authReady, onOpenAuth 
 
         {/* Trust strip */}
         <section className="border-y border-neutral-800/80 bg-neutral-900/40">
-          <div className="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs sm:text-sm text-neutral-300">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs sm:text-sm text-neutral-300">
             <span className="flex items-center gap-2">
               <VolumeX className="w-4 h-4 text-copper" /> No sound on any feed
             </span>
@@ -275,7 +279,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ authReady, onOpenAuth 
         </section>
 
         {/* Features */}
-        <section className="max-w-6xl mx-auto px-5 sm:px-8 py-14 lg:py-20">
+        <section className="max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-20">
           <div className="text-center max-w-xl mx-auto">
             <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-copper">What you get</div>
             <h3 className="mt-2 text-2xl sm:text-3xl font-black tracking-tight">Everything you need to pick tonight's spot</h3>
@@ -297,7 +301,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ authReady, onOpenAuth 
         </section>
 
         {/* How it works */}
-        <section className="max-w-6xl mx-auto px-5 sm:px-8 pb-14 lg:pb-20">
+        <section className="max-w-7xl mx-auto px-5 sm:px-8 pb-14 lg:pb-20">
           <ol className="grid gap-4 sm:grid-cols-3">
             {STEPS.map((s, i) => (
               <li key={s.title} className="flex items-start gap-4 rounded-3xl border border-neutral-800/80 p-5">
@@ -314,7 +318,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ authReady, onOpenAuth 
         </section>
 
         {/* Bar owners */}
-        <section className="max-w-6xl mx-auto px-5 sm:px-8 pb-16 lg:pb-24">
+        <section className="max-w-7xl mx-auto px-5 sm:px-8 pb-16 lg:pb-24">
           <div className="relative overflow-hidden rounded-[2rem] border border-copper/30 bg-gradient-to-br from-neutral-900 via-neutral-900 to-[#2b2019] p-6 sm:p-10">
             <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 w-72 h-72 rounded-full bg-copper/20 blur-3xl" />
             <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 text-center lg:text-left">
@@ -343,7 +347,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ authReady, onOpenAuth 
       </main>
 
       <footer className="relative z-10 border-t border-neutral-800/80 py-6 text-xs text-neutral-500">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
           <span className="flex items-center gap-2">
             <TapMark className="w-5 h-5 rounded-md" />
             <span>

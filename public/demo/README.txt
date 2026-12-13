@@ -20,6 +20,14 @@ demo-bar-loop.mp4  (camera "Main Bar")
   License: Pixabay Content License (free for commercial use, no attribution required)
   Changes: first 26 seconds.
 
+demo-crowd-overhead-loop.mp4  (welcome page preview)
+  Source: "Energetic Nightclub Crowd Under Purple Lights" by WeStarMoney Rec on Pexels
+  https://www.pexels.com/video/energetic-nightclub-crowd-under-purple-lights-34059053/
+  License: Pexels License (free for commercial use, attribution not required)
+  Changes: sound removed, 1280x720, 30 fps. The 6.7-second clip plays forward then
+  backward, twice, for a smooth 27-second loop. Poster: demo-crowd-overhead-poster.jpg.
+  (Replaces the earlier demo-overhead-bar-loop.mp4 welcome clip, which is no longer used.)
+
 demo-*-poster.jpg: a still frame from each clip, shown while the video loads.
 demo-bar-poster.jpg is also the demo bar's photo.
 
