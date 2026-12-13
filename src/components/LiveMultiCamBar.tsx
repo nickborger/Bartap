@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Camera, Radio, Star, Users } from 'lucide-react';
 import { BarLocation } from '../types.ts';
 import { isDemoBar } from '../utils/demoFeed.ts';
@@ -19,15 +19,25 @@ export const LiveMultiCamBar: React.FC<LiveMultiCamBarProps> = ({
   onOpenRelayModal,
   currentCity = 'Tallahassee',
 }) => {
+  // Bars whose real camera is streaming right now (demo listings never count as live).
+  const [liveIds, setLiveIds] = useState<string[]>([]);
+  const setBarLive = (id: string, live: boolean) =>
+    setLiveIds((prev) => {
+      const has = prev.includes(id);
+      if (live === has) return prev;
+      return live ? [...prev, id] : prev.filter((x) => x !== id);
+    });
+  const anyLive = liveIds.length > 0;
   return (
     <div className="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-2.5 sm:p-3">
       <div className="flex items-center justify-between gap-2 mb-2 px-1">
         <div className="flex items-center gap-2 min-w-0">
           <span
-            className="w-2.5 h-2.5 rounded-full shrink-0 bg-red-500 animate-pulse"
+            className={`w-2.5 h-2.5 rounded-full shrink-0 ${anyLive ? 'bg-red-500 animate-pulse' : 'bg-neutral-600'}`}
+            title={anyLive ? 'A camera is live right now' : 'No cameras live right now'}
           />
           <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-neutral-200 truncate">
-            {`${currentCity} Live Cam Mosaic · Tap In Quick Switch`}
+            {anyLive ? `${currentCity} · Live now` : `${currentCity} · Tap a bar to watch`}
           </h2>
         </div>
         <div className="flex items-center gap-2 shrink-0">
@@ -60,7 +70,7 @@ export const LiveMultiCamBar: React.FC<LiveMultiCamBarProps> = ({
                   : 'border-neutral-800 hover:border-neutral-700'
               }`}
             >
-              <CardFeed bar={bar} className="group-hover:scale-105 transition-transform duration-300" />
+              <CardFeed bar={bar} onLiveChange={(live) => setBarLive(bar.id, live)} className="group-hover:scale-105 transition-transform duration-300" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
 
               <div className="absolute top-2 left-2 flex items-center gap-1">
@@ -84,9 +94,6 @@ export const LiveMultiCamBar: React.FC<LiveMultiCamBarProps> = ({
                     {primaryCam?.name}
                   </div>
                 </div>
-                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/70 text-neutral-200 tabular-nums shrink-0">
-                  {bar.crowdDensity}%
-                </span>
               </div>
             </div>
           );

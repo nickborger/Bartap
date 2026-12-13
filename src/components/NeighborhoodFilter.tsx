@@ -145,7 +145,6 @@ export const NeighborhoodFilter: React.FC<NeighborhoodFilterProps> = ({
               {hasUserLocation && <option value="distance">📍 Nearest First (GPS)</option>}
               <option value="popular">Most Tapped In</option>
               <option value="rating">Highest Rated</option>
-              <option value="crowd">Most Packed</option>
               <option value="wait">Shortest Door Wait</option>
             </select>
             <SlidersHorizontal className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-neutral-400 pointer-events-none" />

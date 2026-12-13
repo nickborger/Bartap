@@ -4,7 +4,6 @@ import {
   Crown,
   ExternalLink,
   Eye,
-  Flame,
   Globe,
   Heart,
   MapPin,
@@ -43,12 +42,6 @@ export const BarCard: React.FC<BarCardProps> = ({
   const [isLive, setIsLive] = useState(false);
   const featuredSpecial = bar.drinkSpecials.find((s) => s.featured) || bar.drinkSpecials[0];
 
-  const getCrowdColor = (density: number) => {
-    if (density >= 85) return 'text-red-400 bg-red-500/15 border-red-500/30';
-    if (density >= 65) return 'text-neutral-100 bg-neutral-900/90 border-neutral-600';
-    return 'text-neutral-300 bg-neutral-900/80 border-neutral-700';
-  };
-
   return (
     <div
       onClick={onOpenProfile}
@@ -86,16 +79,9 @@ export const BarCard: React.FC<BarCardProps> = ({
             {bar.cameras.length} Cam{bar.cameras.length > 1 ? 's' : ''}
           </span>
 
-          <span
-            className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 bg-black/70 text-neutral-200 rounded text-[10px] font-mono backdrop-blur-sm border border-white/10"
-            title={`Hardware cloud relayed via ${bar.cameras[0]?.cloudRelay?.edgeNode || 'TLH-Edge'}`}
-          >
-            <span className="w-1 h-1 rounded-full bg-tan animate-pulse" />
-            <span>RELAY</span>
-          </span>
         </div>
 
-        {/* Top Right: Bookmark to My Bars & Crowd Density */}
+        {/* Top Right: Bookmark to My Bars */}
         <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
           {/* Add to Personalized List Button */}
           <button
@@ -114,13 +100,6 @@ export const BarCard: React.FC<BarCardProps> = ({
             <Heart className={`w-3.5 h-3.5 ${isSaved ? 'fill-neutral-950' : ''}`} />
           </button>
 
-          <span
-            className={`px-2.5 py-1 rounded-md text-xs font-mono font-bold backdrop-blur-md border ${getCrowdColor(
-              bar.crowdDensity
-            )}`}
-          >
-            {bar.crowdDensity}%
-          </span>
         </div>
 
         {/* Quick Launch Overlay Button on Hover */}
@@ -196,8 +175,14 @@ export const BarCard: React.FC<BarCardProps> = ({
             <span className="text-neutral-300 font-medium">{bar.category}</span>
             <div className="flex items-center gap-1 text-neutral-200">
               <Star className="w-3.5 h-3.5 fill-tan text-neutral-200" />
-              <span className="font-bold tabular-nums text-white">{bar.rating.toFixed(1)}</span>
-              <span className="text-neutral-400">({bar.totalReviews})</span>
+              {bar.totalReviews > 0 ? (
+                <>
+                  <span className="font-bold tabular-nums text-white">{bar.rating.toFixed(1)}</span>
+                  <span className="text-neutral-400">({bar.totalReviews})</span>
+                </>
+              ) : (
+                <span className="text-neutral-400">No reviews yet</span>
+              )}
             </div>
           </div>
 

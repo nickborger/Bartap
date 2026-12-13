@@ -3,7 +3,6 @@ import {
   Camera,
   Crown,
   ExternalLink,
-  Flame,
   Globe,
   Heart,
   MapPin,
@@ -301,17 +300,7 @@ export const BarProfileModal: React.FC<BarProfileModalProps> = ({
             )}
 
             {/* Quick Live Stats Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-neutral-800/60">
-              <div className="bg-neutral-950/50 p-3 rounded-xl border border-neutral-800/60">
-                <div className="text-[11px] uppercase tracking-wider text-neutral-400 font-medium">
-                  Crowd Density
-                </div>
-                <div className="text-lg font-bold text-white mt-0.5 flex items-center gap-1.5">
-                  <span className="tabular-nums text-neutral-100">{bar.crowdDensity}%</span>
-                  <span className="text-xs font-normal text-neutral-400">({bar.currentVibe})</span>
-                </div>
-              </div>
-
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4 pt-4 border-t border-neutral-800/60">
               <div className="bg-neutral-950/50 p-3 rounded-xl border border-neutral-800/60">
                 <div className="text-[11px] uppercase tracking-wider text-neutral-400 font-medium">
                   Estimated Door Wait

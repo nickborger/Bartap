@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
   Camera,
   ExternalLink,
-  Flame,
   Globe,
   MapPin,
   MessageSquare,
@@ -182,10 +181,6 @@ export const LiveFeedViewerModal: React.FC<LiveFeedViewerModalProps> = ({
             {/* Quick Live Bar Details Footer */}
             <div className="p-4 bg-neutral-900 border-t border-neutral-800/80 flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-4 text-neutral-300">
-                <div className="flex items-center gap-1.5">
-                  <Flame className="w-3.5 h-3.5 text-neutral-300" />
-                  <span>Crowd: <strong className="text-white">{bar.crowdDensity}%</strong> ({bar.currentVibe})</span>
-                </div>
                 <div className="flex items-center gap-1.5">
                   <Star className="w-3.5 h-3.5 fill-tan text-neutral-200" />
                   <span>Rating: <strong className="text-white">{bar.rating.toFixed(1)}</strong></span>
