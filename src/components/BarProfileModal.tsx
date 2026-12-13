@@ -300,19 +300,18 @@ export const BarProfileModal: React.FC<BarProfileModalProps> = ({
             )}
 
             {/* Quick Live Stats Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4 pt-4 border-t border-neutral-800/60">
-              <div className="bg-neutral-950/50 p-3 rounded-xl border border-neutral-800/60">
-                <div className="text-[11px] uppercase tracking-wider text-neutral-400 font-medium">
-                  Estimated Door Wait
+            <div className={`grid grid-cols-2 ${bar.estimatedWaitMinutes > 0 ? 'sm:grid-cols-3' : ''} gap-3 mt-4 pt-4 border-t border-neutral-800/60`}>
+              {/* Door wait is set by the bar's owner, not measured, so it only shows when they've posted one. */}
+              {bar.estimatedWaitMinutes > 0 && (
+                <div className="bg-neutral-950/50 p-3 rounded-xl border border-neutral-800/60">
+                  <div className="text-[11px] uppercase tracking-wider text-neutral-400 font-medium">
+                    Door Wait (per the bar)
+                  </div>
+                  <div className="text-lg font-bold text-white mt-0.5 tabular-nums">
+                    <span>~{bar.estimatedWaitMinutes} mins</span>
+                  </div>
                 </div>
-                <div className="text-lg font-bold text-white mt-0.5 tabular-nums">
-                  {bar.estimatedWaitMinutes === 0 ? (
-                    <span className="text-neutral-200">No Wait</span>
-                  ) : (
-                    <span>{bar.estimatedWaitMinutes} mins</span>
-                  )}
-                </div>
-              </div>
+              )}
 
               <div className="bg-neutral-950/50 p-3 rounded-xl border border-neutral-800/60">
                 <div className="text-[11px] uppercase tracking-wider text-neutral-400 font-medium">

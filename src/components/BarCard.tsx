@@ -124,9 +124,12 @@ export const BarCard: React.FC<BarCardProps> = ({
             <span className="text-neutral-400 shrink-0">·</span>
             <span className="text-neutral-300 font-normal shrink-0">{bar.city}</span>
           </div>
-          <span className="text-[11px] text-neutral-300 font-mono drop-shadow shrink-0">
-            {bar.estimatedWaitMinutes === 0 ? 'No door wait' : `${bar.estimatedWaitMinutes}m wait`}
-          </span>
+          {/* Door wait is set by the bar's owner, not measured, so it only shows when they've posted one. */}
+          {bar.estimatedWaitMinutes > 0 && (
+            <span className="text-[11px] text-neutral-300 font-mono drop-shadow shrink-0" title="Posted by the bar">
+              ~{bar.estimatedWaitMinutes}m wait, per the bar
+            </span>
+          )}
         </div>
       </div>
 
