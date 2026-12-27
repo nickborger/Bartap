@@ -150,6 +150,39 @@ export interface BarLocation {
    * Always full links in one tidy shape (see src/utils/socialLinks.ts); a missing key = no icon.
    */
   socialLinks?: BarSocialLinks;
+  /** Full food/drink menu (owner- and admin-editable). No menu = no menu button. */
+  menu?: VenueMenu;
+}
+
+/** One item on a venue's menu. */
+export interface MenuItem {
+  id: string;
+  name: string;
+  description?: string;
+  /** Free text so "$12", "12 / 16" or "Market price" all work. */
+  price?: string;
+}
+
+/** A menu section such as "Starters" or "Burgers". */
+export interface MenuSection {
+  id: string;
+  title: string;
+  note?: string;
+  items: MenuItem[];
+}
+
+/** A venue's full menu, shown from the menu button on its page. */
+export interface VenueMenu {
+  /** Button text on the venue page, e.g. "Rustic Grub Full Menu". Default "Full Menu". */
+  buttonLabel?: string;
+  /** Heading inside the menu sheet, e.g. "Rustic Grub". Default: the venue name. */
+  title?: string;
+  /** Short line under the heading, e.g. hours or "Prices subject to change". */
+  note?: string;
+  sections: MenuSection[];
+  /** Optional menu photo or PDF (uploaded to Storage, or a pasted link). */
+  fileUrl?: string;
+  fileType?: 'image' | 'pdf' | 'link';
 }
 
 /** A bar's social media pages. */
@@ -170,6 +203,15 @@ export interface VenueEvent {
   ticketUrl?: string;
   featured?: boolean;
   description?: string;
+  /** Calendar date (YYYY-MM-DD). Events without it still list, but not on the calendar. */
+  dateISO?: string;
+  /** "HH:MM" 24-hour start and end times from the owner's time pickers. */
+  startTime?: string;
+  endTime?: string;
+  /** Repeats every week on the same weekday as dateISO. */
+  repeatWeekly?: boolean;
+  /** Last date (YYYY-MM-DD) a weekly event repeats. Empty = keeps repeating. */
+  repeatUntil?: string;
 }
 
 export interface WebsiteVerification {
