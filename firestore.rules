@@ -39,7 +39,7 @@ service cloud.firestore {
     function ownerEditableBarFields() {
       return ['hoursToday', 'hoursTodaySetOn', 'coverCharge', 'currentDJsBand',
               'crowdDensity', 'estimatedWaitMinutes', 'websiteUrl', 'phone',
-              'tagline', 'category', 'cameras', 'cameraPrivacy', 'socialLinks', 'drinkSpecials', 'events',
+              'tagline', 'category', 'cameras', 'cameraPrivacy', 'socialLinks', 'drinkSpecials', 'events', 'menu',
               'websiteVerification', 'activeFlashDeal', 'staff', 'auditLog',
               'ownerReplies', 'updatedAt', 'updatedBy'];
     }
@@ -49,7 +49,20 @@ service cloud.firestore {
         && data.address is string
         && data.get('isActive', true) is bool
         && validCameraFields(data)
-        && validSocialLinks(data);
+        && validSocialLinks(data)
+        && validMenu(data);
+    }
+
+    // Full menu (shown from the menu button on the bar page). Optional map
+    // with a sections list; owners and admins edit it in the app.
+    function validMenu(data) {
+      return !('menu' in data) || (
+        data.menu is map
+        && data.menu.keys().hasOnly(['buttonLabel', 'title', 'note', 'sections', 'fileUrl', 'fileType'])
+        && data.menu.get('sections', []) is list
+        && data.menu.get('sections', []).size() <= 40
+        && data.menu.get('buttonLabel', '') is string
+        && data.menu.get('buttonLabel', '').size() <= 40);
     }
 
     // Social media links on the bar page. Optional map with up to three
@@ -166,7 +179,8 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys()
               .hasOnly(ownerEditableBarFields())
         && validCameraFields(request.resource.data)
-        && validSocialLinks(request.resource.data);
+        && validSocialLinks(request.resource.data)
+        && validMenu(request.resource.data);
 
       // -------------------------------------------------------------
       // Live chat: one room per bar, next to the live video.
