@@ -20,8 +20,10 @@ import {
   Send,
   Star,
   Tag,
+  Pencil,
   Trash2,
   TrendingUp,
+  UtensilsCrossed,
   Users,
   Video,
   X,
@@ -35,6 +37,8 @@ import { auth } from '../firebase.ts';
 import { nightKey as analyticsNightKey, totalNights, useLiveViewerCount, useVenueAnalytics } from '../services/analyticsService.ts';
 import { CheckInDay, nightKey as checkInNightKey, nightsAgo, subscribeToCheckInDays } from '../services/creditsService.ts';
 import { SocialLinksEditor } from './SocialLinks.tsx';
+import { MenuEditor } from './MenuEditor.tsx';
+import { eventDateText, eventTimeLabel, parseDay } from '../utils/eventSchedule.ts';
 import { SOCIAL_LABELS, SocialPlatform, normalizeSocialDrafts, socialDraftsFrom } from '../utils/socialLinks.ts';
 
 interface BusinessOwnerPlatformProps {
@@ -45,7 +49,7 @@ interface BusinessOwnerPlatformProps {
   onPreviewAsPatron: (barId: string) => void;
 }
 
-type TabId = 'overview' | 'specials' | 'hours_events' | 'cameras' | 'analytics' | 'checkins' | 'reviews' | 'profile' | 'account';
+type TabId = 'overview' | 'specials' | 'menu' | 'hours_events' | 'cameras' | 'analytics' | 'checkins' | 'reviews' | 'profile' | 'account';
 
 /** Example entries the old Business Suite made up. They may still be saved on a bar, so never show them. */
 const SEEDED_LOG_IDS = new Set(['log-1', 'log-2', 'log-3']);
@@ -194,6 +198,11 @@ export const BusinessOwnerPlatform: React.FC<BusinessOwnerPlatformProps> = ({
   const [newEventPerformer, setNewEventPerformer] = useState('');
   const [newEventGenre, setNewEventGenre] = useState('');
   const [newEventCover, setNewEventCover] = useState('');
+  const [newEventEnd, setNewEventEnd] = useState('');
+  const [newEventRepeat, setNewEventRepeat] = useState(false);
+  const [newEventUntil, setNewEventUntil] = useState('');
+  const [newEventDescription, setNewEventDescription] = useState('');
+  const [editingEventId, setEditingEventId] = useState<string | null>(null);
 
   const handleSelectBar = (barId: string) => {
     setSelectedBarId(barId);
@@ -311,28 +320,71 @@ export const BusinessOwnerPlatform: React.FC<BusinessOwnerPlatformProps> = ({
     toast('Special added. Tap Publish to make it live.');
   };
 
-  const handleAddEvent = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newEventTitle.trim()) return;
-    const ev: VenueEvent = {
-      id: `event-${Date.now()}`,
-      title: newEventTitle.trim(),
-      date: newEventDate.trim() || 'Upcoming',
-      time: newEventTime.trim(),
-      performer: newEventPerformer.trim(),
-      genre: newEventGenre.trim() || undefined,
-      coverInfo: newEventCover.trim(),
-      featured: true,
-    };
-    setEventsList((p) => [ev, ...p]);
-    setIsEventOpen(false);
+  const resetEventForm = () => {
+    setEditingEventId(null);
     setNewEventTitle('');
     setNewEventPerformer('');
     setNewEventDate('');
     setNewEventTime('');
+    setNewEventEnd('');
     setNewEventGenre('');
     setNewEventCover('');
-    toast('Event added. Tap Publish to save it.');
+    setNewEventRepeat(false);
+    setNewEventUntil('');
+    setNewEventDescription('');
+  };
+
+  const openNewEvent = () => {
+    resetEventForm();
+    setIsEventOpen(true);
+  };
+
+  /** Opens the event form filled in with a saved event. Old text-only times stay in the time box. */
+  const openEditEvent = (ev: VenueEvent) => {
+    resetEventForm();
+    setEditingEventId(ev.id);
+    setNewEventTitle(ev.title || '');
+    setNewEventPerformer(ev.performer || '');
+    setNewEventDate(ev.dateISO || '');
+    setNewEventTime(ev.startTime || '');
+    setNewEventEnd(ev.endTime || '');
+    setNewEventGenre(ev.genre || '');
+    setNewEventCover(ev.coverInfo || '');
+    setNewEventRepeat(!!ev.repeatWeekly);
+    setNewEventUntil(ev.repeatUntil || '');
+    setNewEventDescription(ev.description || '');
+    setIsEventOpen(true);
+  };
+
+  const handleAddEvent = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newEventTitle.trim()) return;
+    const existing = editingEventId ? eventsList.find((x) => x.id === editingEventId) : undefined;
+    const dateISO = parseDay(newEventDate) ? newEventDate : undefined;
+    const repeatWeekly = !!dateISO && newEventRepeat;
+    const base: VenueEvent = {
+      id: existing?.id || `event-${Date.now()}`,
+      title: newEventTitle.trim(),
+      date: '',
+      time: '',
+      performer: newEventPerformer.trim(),
+      genre: newEventGenre.trim() || undefined,
+      coverInfo: newEventCover.trim(),
+      featured: existing?.featured ?? true,
+      description: newEventDescription.trim() || undefined,
+      dateISO,
+      startTime: newEventTime || undefined,
+      endTime: (newEventTime && newEventEnd) || undefined,
+      repeatWeekly: repeatWeekly || undefined,
+      repeatUntil: (repeatWeekly && parseDay(newEventUntil) && newEventUntil) || undefined,
+    };
+    // Keep the readable date/time text too, so older screens still read well.
+    base.date = dateISO ? eventDateText(base) : existing?.date || 'Upcoming';
+    base.time = eventTimeLabel(base) || (existing && !existing.startTime ? existing.time : '');
+    setEventsList((p) => (existing ? p.map((x) => (x.id === existing.id ? base : x)) : [base, ...p]));
+    setIsEventOpen(false);
+    resetEventForm();
+    toast(existing ? 'Event updated. Tap Publish to save it.' : 'Event added. Tap Publish to save it.');
   };
 
   // ---------------------------------------------------------------- reviews maths (real ratings only)
@@ -351,6 +403,7 @@ export const BusinessOwnerPlatform: React.FC<BusinessOwnerPlatformProps> = ({
   const tabs: { id: TabId; label: string; icon: React.ReactNode }[] = [
     { id: 'overview', label: 'Overview', icon: <Activity className="w-3.5 h-3.5" /> },
     { id: 'specials', label: `Specials (${drinkSpecials.length})`, icon: <Tag className="w-3.5 h-3.5" /> },
+    { id: 'menu', label: 'Menu', icon: <UtensilsCrossed className="w-3.5 h-3.5" /> },
     { id: 'hours_events', label: 'Hours & Events', icon: <Clock className="w-3.5 h-3.5" /> },
     { id: 'cameras', label: 'Live Cameras', icon: <Video className="w-3.5 h-3.5" /> },
     { id: 'analytics', label: 'Viewers & Analytics', icon: <TrendingUp className="w-3.5 h-3.5" /> },
@@ -779,12 +832,14 @@ export const BusinessOwnerPlatform: React.FC<BusinessOwnerPlatformProps> = ({
                   <Music className="w-4 h-4 text-copper shrink-0" />
                   <span className="truncate">Events</span>
                 </h3>
-                <button onClick={() => setIsEventOpen(true)} className="shrink-0 px-3 py-1.5 rounded-xl bg-copper hover:bg-tan text-ink font-bold text-xs flex items-center gap-1 cursor-pointer">
+                <button onClick={openNewEvent} className="shrink-0 px-3 py-1.5 rounded-xl bg-copper hover:bg-tan text-ink font-bold text-xs flex items-center gap-1 cursor-pointer">
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add event</span>
                 </button>
               </div>
-              <p className="text-[11px] text-neutral-500">Events are saved with your venue. Guests don't see an events list on your page yet.</p>
+              <p className="text-[11px] text-neutral-500">
+                Events show on your page's Events calendar. Pick a date so they land on the calendar; past dates drop off Upcoming on their own. Tap Publish to save changes.
+              </p>
               {eventsList.length === 0 ? (
                 <EmptyNote>No events saved yet.</EmptyNote>
               ) : (
@@ -793,17 +848,27 @@ export const BusinessOwnerPlatform: React.FC<BusinessOwnerPlatformProps> = ({
                     <li key={ev.id} className="p-3 rounded-2xl bg-neutral-950 border border-neutral-800 space-y-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
                         <h4 className="text-sm font-bold text-white break-words min-w-0">{ev.title}</h4>
-                        <button
-                          onClick={() => setEventsList((p) => p.filter((x) => x.id !== ev.id))}
-                          className="shrink-0 p-1 text-neutral-500 hover:text-red-400 cursor-pointer"
-                          aria-label={`Delete ${ev.title}`}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                        <span className="shrink-0 flex items-center gap-1">
+                          <button
+                            onClick={() => openEditEvent(ev)}
+                            className="p-1 text-neutral-500 hover:text-white cursor-pointer"
+                            aria-label={`Edit ${ev.title}`}
+                          >
+                            <Pencil className="w-4 h-4" />
+                          </button>
+                          <button
+                            onClick={() => setEventsList((p) => p.filter((x) => x.id !== ev.id))}
+                            className="p-1 text-neutral-500 hover:text-red-400 cursor-pointer"
+                            aria-label={`Delete ${ev.title}`}
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </span>
                       </div>
                       <div className="text-[11px] font-mono text-neutral-300 break-words">
-                        {[ev.date, ev.time, ev.coverInfo].filter(Boolean).join(' · ')}
+                        {[ev.dateISO ? eventDateText(ev) : ev.date, eventTimeLabel(ev), ev.coverInfo].filter(Boolean).join(' · ')}
                       </div>
+                      {!ev.dateISO && <div className="text-[11px] text-amber-300">No calendar date yet. Tap the pencil to pick one.</div>}
                       {(ev.performer || ev.genre) && (
                         <div className="text-xs text-neutral-400 break-words">{[ev.performer, ev.genre].filter(Boolean).join(' · ')}</div>
                       )}
@@ -919,6 +984,19 @@ export const BusinessOwnerPlatform: React.FC<BusinessOwnerPlatformProps> = ({
         )}
 
         {/* ================================================================ PROFILE */}
+        {/* ================================================================ MENU */}
+        {activeTab === 'menu' && (
+          <section className={card}>
+            <MenuEditor
+              key={selectedBar.id}
+              barId={selectedBar.id}
+              barName={selectedBar.name}
+              menu={selectedBar.menu}
+              onSave={(menu) => handlePublishAll(menu ? 'Updated the full menu.' : 'Removed the full menu.', { menu: menu || undefined })}
+            />
+          </section>
+        )}
+
         {activeTab === 'profile' && (
           <section className={`${card} space-y-4`}>
             <h3 className="text-base font-bold text-white flex items-center gap-2">
@@ -1063,20 +1141,36 @@ export const BusinessOwnerPlatform: React.FC<BusinessOwnerPlatformProps> = ({
       )}
 
       {isEventOpen && (
-        <Modal title="Add an event" onClose={() => setIsEventOpen(false)}>
+        <Modal title={editingEventId ? 'Edit event' : 'Add an event'} onClose={() => setIsEventOpen(false)}>
           <form onSubmit={handleAddEvent} className="space-y-3">
             <div className="space-y-1">
               <label className={label}>Event name</label>
               <input type="text" required value={newEventTitle} onChange={(e) => setNewEventTitle(e.target.value)} className={input} />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="space-y-1 min-w-0">
-                <label className={label}>Day</label>
-                <input type="text" value={newEventDate} onChange={(e) => setNewEventDate(e.target.value)} className={input} placeholder="e.g. Friday, Dec 12" />
+              <div className="space-y-1 min-w-0 sm:col-span-2">
+                <label className={label}>Date</label>
+                <input type="date" required value={newEventDate} onChange={(e) => setNewEventDate(e.target.value)} className={input} />
               </div>
               <div className="space-y-1 min-w-0">
-                <label className={label}>Time</label>
-                <input type="text" value={newEventTime} onChange={(e) => setNewEventTime(e.target.value)} className={input} placeholder="e.g. 9 PM – 1 AM" />
+                <label className={label}>Starts</label>
+                <input type="time" value={newEventTime} onChange={(e) => setNewEventTime(e.target.value)} className={input} />
+              </div>
+              <div className="space-y-1 min-w-0">
+                <label className={label}>Ends (optional)</label>
+                <input type="time" value={newEventEnd} onChange={(e) => setNewEventEnd(e.target.value)} className={input} disabled={!newEventTime} />
+              </div>
+              <div className="sm:col-span-2 space-y-2 p-3 rounded-xl bg-neutral-950 border border-neutral-800">
+                <label className="flex items-center gap-2 text-xs font-semibold text-neutral-200 cursor-pointer">
+                  <input type="checkbox" checked={newEventRepeat} onChange={(e) => setNewEventRepeat(e.target.checked)} className="accent-copper w-4 h-4" />
+                  Repeats every week{newEventDate && parseDay(newEventDate) ? ` (every ${parseDay(newEventDate)!.toLocaleDateString('en-US', { weekday: 'long' })})` : ''}
+                </label>
+                {newEventRepeat && (
+                  <div className="space-y-1">
+                    <label className={label}>Last date (optional)</label>
+                    <input type="date" value={newEventUntil} min={newEventDate || undefined} onChange={(e) => setNewEventUntil(e.target.value)} className={input} />
+                  </div>
+                )}
               </div>
               <div className="space-y-1 min-w-0">
                 <label className={label}>Performer</label>
@@ -1091,9 +1185,13 @@ export const BusinessOwnerPlatform: React.FC<BusinessOwnerPlatformProps> = ({
               <label className={label}>Cover</label>
               <input type="text" value={newEventCover} onChange={(e) => setNewEventCover(e.target.value)} className={input} placeholder="e.g. $5 at the door" />
             </div>
+            <div className="space-y-1">
+              <label className={label}>Description (optional)</label>
+              <textarea value={newEventDescription} onChange={(e) => setNewEventDescription(e.target.value)} rows={3} maxLength={500} className={input} />
+            </div>
             <div className="flex gap-2">
               <button type="submit" className="flex-1 py-2.5 bg-copper hover:bg-tan text-ink font-black rounded-xl text-xs cursor-pointer">
-                Add event
+                {editingEventId ? 'Save event' : 'Add event'}
               </button>
               <button type="button" onClick={() => setIsEventOpen(false)} className="px-4 py-2.5 bg-neutral-800 text-neutral-300 rounded-xl text-xs font-semibold cursor-pointer">
                 Cancel

@@ -13,6 +13,7 @@ import {
   Trash2,
   UserMinus,
   Users,
+  UtensilsCrossed,
   Video,
   X,
 } from 'lucide-react';
@@ -34,6 +35,8 @@ import {
 } from '../services/adminService.ts';
 import { resolveBarImage } from '../data/bundledImages.ts';
 import { AdminBarForm } from './AdminBarForm.tsx';
+import { MenuEditor } from './MenuEditor.tsx';
+import { saveBarMenu } from '../services/menuService.ts';
 import { AdminChatReports } from './AdminChatReports.tsx';
 import { VenueAnalytics } from './VenueAnalytics.tsx';
 import AdminCreditsTab from './credits/AdminCreditsTab.tsx';
@@ -50,7 +53,7 @@ interface AdminPanelProps {
   legacyOverrides: Record<string, BarOverride>;
 }
 
-type View = { kind: 'list' } | { kind: 'add' } | { kind: 'edit'; barId: string } | { kind: 'cameras'; barId: string };
+type View = { kind: 'list' } | { kind: 'add' } | { kind: 'edit'; barId: string } | { kind: 'cameras'; barId: string } | { kind: 'menu'; barId: string };
 type Tab = 'bars' | 'owners' | 'reports' | 'analytics' | 'credits';
 
 export const AdminPanel: React.FC<AdminPanelProps> = ({ adminUid, bars, usingBuiltIn, legacyOverrides }) => {
@@ -192,6 +195,30 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ adminUid, bars, usingBui
     );
   }
 
+  // ------------------------------------------------------------------ full menu
+  if (view.kind === 'menu') {
+    const bar = bars.find((b) => b.id === view.barId);
+    return (
+      <div className="space-y-4 max-w-3xl mx-auto" data-testid="admin-menu">
+        <button onClick={() => setView({ kind: 'list' })} className={secondaryBtn}>
+          <X className="w-4 h-4" /> Back to bars
+        </button>
+        {!bar ? (
+          <p className="text-sm text-neutral-400">That bar is gone.</p>
+        ) : usingBuiltIn ? (
+          <p className="text-sm text-amber-300">
+            First tap “Copy built-in bars to Firestore” on the bar list. Menus are saved in the database.
+          </p>
+        ) : (
+          <div className="p-4 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-2">
+            <h2 className="text-lg font-black text-neutral-100">{bar.name}</h2>
+            <MenuEditor key={bar.id} barId={bar.id} barName={bar.name} menu={bar.menu} onSave={(menu) => saveBarMenu(adminUid, bar.id, menu)} />
+          </div>
+        )}
+      </div>
+    );
+  }
+
   // ------------------------------------------------------------------ form views
   if (view.kind !== 'list') {
     const existing = view.kind === 'edit' ? bars.find((b) => b.id === view.barId) : undefined;
@@ -317,7 +344,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ adminUid, bars, usingBui
                         {!bar.coordinates && ' · no map position'}
                       </p>
                     </div>
-                    <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                    <div className="flex flex-wrap lg:flex-nowrap items-center gap-2">
                       <button onClick={() => setView({ kind: 'edit', barId: bar.id })} className={secondaryBtn} aria-label={`Edit ${bar.name}`}>
                         <Pencil className="w-4 h-4" /> Edit
                       </button>
@@ -328,6 +355,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ adminUid, bars, usingBui
                         data-testid={`admin-cameras-${bar.id}`}
                       >
                         <Video className="w-4 h-4" /> Cameras
+                      </button>
+                      <button
+                        onClick={() => setView({ kind: 'menu', barId: bar.id })}
+                        className={secondaryBtn}
+                        aria-label={`Menu for ${bar.name}`}
+                        data-testid={`admin-menu-${bar.id}`}
+                      >
+                        <UtensilsCrossed className="w-4 h-4" /> Menu
                       </button>
                       <button onClick={() => toggleActive(bar)} className={secondaryBtn} disabled={busyId === bar.id}>
                         {inactive ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}

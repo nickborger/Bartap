@@ -28,6 +28,8 @@ import { ALL_EXCLUSIVE_DEALS } from '../data/exclusiveDeals.ts';
 import { directionsUrl, telHref, trackEvent } from '../services/analyticsService.ts';
 import BarCreditsSection from './credits/BarCreditsSection.tsx';
 import { isDemoBar } from '../utils/demoFeed.ts';
+import { FullMenuButton, VenueMenuSheet } from './VenueMenuSheet.tsx';
+import { NextEventPreview, VenueEventsCalendar, publicEvents } from './VenueEventsCalendar.tsx';
 
 interface BarProfileModalProps {
   bar: BarLocation;
@@ -61,7 +63,9 @@ export const BarProfileModal: React.FC<BarProfileModalProps> = ({
   onRequestSignIn,
 }) => {
   const [selectedCamera, setSelectedCamera] = useState<CameraAngle>(bar.cameras[0]);
-  const [activeTab, setActiveTab] = useState<'stream' | 'specials' | 'reviews' | 'about'>('stream');
+  const [activeTab, setActiveTab] = useState<'stream' | 'specials' | 'events' | 'reviews' | 'about'>('stream');
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const eventCount = publicEvents(bar.id, bar.events).length;
   const [isRatingModalOpen, setIsRatingModalOpen] = useState(false);
   const [isFullscreenStream, setIsFullscreenStream] = useState(false);
   const [helpfulReviews, setHelpfulReviews] = useState<Record<string, number>>({});
@@ -335,11 +339,19 @@ export const BarProfileModal: React.FC<BarProfileModalProps> = ({
             </div>
           </div>
 
+          {/* Full menu button (only when the venue has a menu) */}
+          {bar.menu && (
+            <div className="px-5 sm:px-6 pb-4">
+              <FullMenuButton menu={bar.menu} onOpen={() => setIsMenuOpen(true)} />
+            </div>
+          )}
+
           {/* Navigation Sub-Tabs */}
           <div className="px-5 sm:px-6 border-b border-neutral-800 flex items-center gap-2 overflow-x-auto scrollbar-none bg-neutral-900/60">
             {[
               { id: 'stream', label: 'Live Stream Info' },
               { id: 'specials', label: 'Drink Specials' },
+              { id: 'events', label: eventCount ? `Events (${eventCount})` : 'Events' },
               { id: 'reviews', label: `Reviews (${bar.reviews.length})` },
               { id: 'about', label: 'Venue & Directions' },
             ].map((tab) => (
@@ -387,8 +399,14 @@ export const BarProfileModal: React.FC<BarProfileModalProps> = ({
 
                 {/* Drink Specials Preview */}
                 <DrinkSpecialsSection specials={bar.drinkSpecials} isCompact={true} />
+
+                {/* Next event, links to the calendar tab */}
+                <NextEventPreview barId={bar.id} events={bar.events} onOpenCalendar={() => setActiveTab('events')} />
               </div>
             )}
+
+            {/* TAB: EVENTS CALENDAR */}
+            {activeTab === 'events' && <VenueEventsCalendar barId={bar.id} events={bar.events} />}
 
             {/* TAB: DRINK SPECIALS */}
             {activeTab === 'specials' && (
@@ -569,6 +587,11 @@ export const BarProfileModal: React.FC<BarProfileModalProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Full menu sheet */}
+      {isMenuOpen && bar.menu && (
+        <VenueMenuSheet menu={bar.menu} venueName={bar.name} onClose={() => setIsMenuOpen(false)} />
+      )}
 
       {/* Review & Rating Modal */}
       <RatingModal
