@@ -133,6 +133,7 @@ export const OWNER_EDITABLE_FIELDS = [
   'socialLinks',
   'drinkSpecials',
   'events',
+  'menu',
   'websiteVerification',
   'activeFlashDeal',
   'staff',
